@@ -1,8 +1,12 @@
+<p align="center"><img src="docs/assets/kalinka-banner.svg" width="100%" alt="A red ladybug beside the name Kalinka and the line: Tests graded by the bugs they catch. Free and open source, by Stoyan Topchiyski."></p>
+
 # Kalinka
 
-Tests graded by the bugs they catch.
+[![ci](https://github.com/topchiyski/kalinka/actions/workflows/ci.yml/badge.svg)](https://github.com/topchiyski/kalinka/actions/workflows/ci.yml)
 
-Kalinka is an open-source course in test automation that runs in your IDE (integrated development environment). A green test proves that the test ran. It does not prove that the test can catch a bug. So every exercise in Kalinka is graded by whether your test catches bugs planted in a small system under test that runs on your own machine.
+**A free, open source place to learn testing. Your tests are graded by the bugs they catch, not by going green.**
+
+Kalinka runs in your IDE (integrated development environment). A green test proves that the test ran. It does not prove that the test can catch a bug. So every exercise in Kalinka is graded by whether your test catches bugs planted in a small system under test that runs on your own machine.
 
 ## Start here
 
@@ -87,6 +91,12 @@ To report a security problem, follow [SECURITY.md](SECURITY.md). Please do not o
 ## About the name
 
 Kalinka (калинка) is Bulgarian for ladybug, the garden's natural bug hunter: your tests are the ladybug, the planted bugs are the pests. The project is named after my mother, Kalinka, and dedicated to her.
+
+## About the author
+
+I'm **Stoyan Topchiyski**, a test automation engineer and the creator of Kalinka.
+
+Questions, ideas, or something I got wrong? Write to me on [LinkedIn](https://www.linkedin.com/in/stoyan-topchiyski/). All my work and all my accounts are on [my GitHub page](https://github.com/topchiyski).
 
 ## License
 
