@@ -39,14 +39,14 @@ jobs:
         if: steps.visibility.outputs.public == 'true'
         with:
           persist-credentials: false
-      - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+      - uses: github/codeql-action/init@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: steps.visibility.outputs.public == 'true'
         with:
           languages: ${{ matrix.language }}
           build-mode: none # works for the Java 25 sources: alerts land in every module
           config-file: ./.github/codeql/codeql-config.yml # paths-ignore needs build-mode: none for Java
           queries: security-and-quality
-      - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+      - uses: github/codeql-action/analyze@536ab0cf61cdc964bbc218ac93b5274e7c297b2c # v4.39.7
         if: steps.visibility.outputs.public == 'true'
         with:
           category: /language:${{ matrix.language }}
