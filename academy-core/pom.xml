@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Event model, academy-home resolver, EventLog and redaction. Plain Java and Jackson 3, no Spring (TEST-CONDITION-ARCHITECTURE-01). -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>academy</groupId>
+    <artifactId>academy-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>academy-core</artifactId>
+  <name>academy-core</name>
+
+  <properties>
+    <!-- Mutation gate (quality-gates.md): starting value 85; first baseline 99 % (279 of 283), so the
+         threshold is 95 and only ever raised. Surviving mutants reviewed, all equivalent:
+         - EventLogReader.parse, "start < data.length" to "<=": an empty tail is blank, so no warning either way.
+         - EventLogReader.readFrom, "offset >= data.length" to ">": at offset == length both paths return no events and the same offset.
+         - EventLog.lockSentinel, "left <= 0" to "< 0": differs only when the deadline is hit to the nanosecond.
+         - EventLog.writeLine, "position += written" to "-=": a positional FileChannel write to a regular file writes the whole buffer in one call.
+         TIMED_OUT mutants (removed Thread.sleep, flipped deadline arithmetic) count as detected. -->
+    <academy.mutation.skip>false</academy.mutation.skip>
+    <academy.mutation.targetClasses>academy.core.*</academy.mutation.targetClasses>
+    <academy.mutation.threshold>95</academy.mutation.threshold>
+  </properties>
+
+  <dependencies>
+    <!-- Jackson 3 (tools.jackson), managed by the Spring Boot BOM. Its packages differ from
+         Jackson 2, so it cannot clash with REST Assured's Jackson in a learner's test JVM. -->
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-testkit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit-junit5</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>net.jqwik</groupId>
+      <artifactId>jqwik</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

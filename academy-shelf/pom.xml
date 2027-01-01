@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The Shelf, the system under test the lessons call, its planted bugs and the localhost guard's
+     rules, on the JDK and Jackson only: no web framework and no other academy module. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>academy</groupId>
+    <artifactId>academy-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>academy-shelf</artifactId>
+  <name>academy-shelf</name>
+
+  <properties>
+    <!-- Mutation gate on the Shelf's handler, its planted bugs, its JDK HTTP server and the guard's
+         rules (quality-gates.md): the measured score rounded down to the nearest 5, never below 90.
+         Measured: 681 mutants, 678 detected (99 %): 672 KILLED, 3 TIMED_OUT and 3 RUN_ERROR. The 3
+         SURVIVED: 1 removes the books' Map.clear in Shelf.reset: the seed books go back under their own
+         IDs, and no test checks that a book created before a reset is gone after it; 2 return 0 from
+         hashCode, which the contract allows. Threshold 95. The guard's rules have a second gate of their own, below. -->
+    <academy.mutation.skip>false</academy.mutation.skip>
+    <academy.mutation.targetClasses>academy.shelf.*</academy.mutation.targetClasses>
+    <academy.mutation.threshold>95</academy.mutation.threshold>
+  </properties>
+
+  <dependencies>
+    <!-- Jackson 3 (tools.jackson), managed by the Spring Boot BOM, as in academy-core. -->
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-testkit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit-junit5</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <profiles>
+    <profile>
+      <id>mutation</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-maven</artifactId>
+            <executions>
+              <!-- The localhost guard's rules keep the gate they had in the server: every mutant
+                   killed (30 of 30 when they moved here). A regression there must not pass under
+                   the module's 95. -->
+              <execution>
+                <id>guard-gate</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>mutationCoverage</goal>
+                </goals>
+                <configuration>
+                  <targetClasses>
+                    <param>academy.shelf.guard.*</param>
+                  </targetClasses>
+                  <targetTests>
+                    <param>academy.shelf.guard.*</param>
+                  </targetTests>
+                  <mutationThreshold>100</mutationThreshold>
+                  <reportsDirectory>${project.build.directory}/pit-reports-guard</reportsDirectory>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

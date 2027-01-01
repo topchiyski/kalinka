@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The server's logging: Spring Boot's console output for the person who started the server, and one rolling file,
+     kalinka.log, in the academy home's logs folder (the system property academy.log.folder, set before the first
+     line). Every line in the file is masked: no home path, user name, machine name or secret value reaches it.
+     5 MB per file and 5 files: kalinka.log and kalinka.1.log to kalinka.4.log. Without the property the file goes
+     under the temporary folder, never into the working folder. -->
+<configuration>
+  <include resource="org/springframework/boot/logging/logback/defaults.xml"/>
+  <include resource="org/springframework/boot/logging/logback/console-appender.xml"/>
+
+  <conversionRule conversionWord="maskedMessage" class="academy.server.diagnose.MaskedMessageConverter"/>
+  <conversionRule conversionWord="maskedException" class="academy.server.diagnose.MaskedThrowableConverter"/>
+
+  <property name="KALINKA_LOG_FOLDER" value="${academy.log.folder:-${java.io.tmpdir}/kalinka-logs}"/>
+
+  <appender name="KALINKA_FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+    <file>${KALINKA_LOG_FOLDER}/kalinka.log</file>
+    <rollingPolicy class="ch.qos.logback.core.rolling.FixedWindowRollingPolicy">
+      <fileNamePattern>${KALINKA_LOG_FOLDER}/kalinka.%i.log</fileNamePattern>
+      <minIndex>1</minIndex>
+      <maxIndex>4</maxIndex>
+    </rollingPolicy>
+    <triggeringPolicy class="ch.qos.logback.core.rolling.SizeBasedTriggeringPolicy">
+      <maxFileSize>5MB</maxFileSize>
+    </triggeringPolicy>
+    <encoder>
+      <charset>UTF-8</charset>
+      <pattern>%d{yyyy-MM-dd'T'HH:mm:ss.SSS'Z',UTC} %-5level [%thread] %logger - %maskedMessage%n%maskedException</pattern>
+    </encoder>
+  </appender>
+
+  <logger name="academy" level="DEBUG"/>
+
+  <root level="INFO">
+    <appender-ref ref="CONSOLE"/>
+    <appender-ref ref="KALINKA_FILE"/>
+  </root>
+</configuration>

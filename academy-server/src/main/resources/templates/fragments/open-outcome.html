@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<th:block th:fragment="open-outcome">
+  <p class="open-starting" th:each="words : ${outcome.startingShown()}" th:text="#{__${words}__}"></p>
+  <th:block th:each="failure : ${outcome.failureShown()}">
+    <p class="open-reason">
+      <span th:text="#{__${failure.words()}__}"></span>
+      <code th:each="copyLine : ${failure.copyLineShown()}" th:text="${copyLine}"></code>
+    </p>
+    <p class="open-keys" th:each="keys : ${failure.keysShown()}">
+      <span th:text="#{open.keys}"></span>
+      <span th:text="#{__${keys}__}"></span>
+    </p>
+  </th:block>
+</th:block>
+</body>
+</html>

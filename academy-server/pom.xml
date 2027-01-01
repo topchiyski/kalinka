@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Event ingestion, read model, progress API, SSE stream, localhost guard, the pages, and the Shelf from academy-shelf. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>academy</groupId>
+    <artifactId>academy-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>academy-server</artifactId>
+  <name>academy-server</name>
+
+  <properties>
+    <!-- Mutation gate on the localhost guard's filter (quality-gates.md): threshold 75 or the
+         measured score rounded down to the nearest 5 if higher. The guard's rules, GuardRules, moved
+         to academy-shelf with their own gate. Measured: 10 mutants in LocalhostGuardFilter, 10 KILLED;
+         no SURVIVED, TIMED_OUT or NO_COVERAGE. Score 100 %, so the threshold is 100. -->
+    <academy.mutation.skip>false</academy.mutation.skip>
+    <academy.mutation.targetClasses>academy.server.guard.*</academy.mutation.targetClasses>
+    <academy.mutation.threshold>100</academy.mutation.threshold>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-shelf</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-actuator</artifactId>
+    </dependency>
+    <!-- Server-built pages: Thymeleaf templates whose every word comes from messages.properties. -->
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-thymeleaf</artifactId>
+    </dependency>
+    <!-- htmx 2, served by the server from this jar at /webjars/htmx.org/2.0.11/; a page loads nothing from
+         another host. The templates name the same version, and PageAssetsTest fetches that path. -->
+    <dependency>
+      <groupId>org.webjars.npm</groupId>
+      <artifactId>htmx.org</artifactId>
+      <version>2.0.11</version>
+    </dependency>
+    <!-- The lesson catalog reads each lesson's YAML front-matter: its claim and its bug counts. -->
+    <dependency>
+      <groupId>tools.jackson.dataformat</groupId>
+      <artifactId>jackson-dataformat-yaml</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-testkit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- The grading engine, for GradedExerciseIT: the real server graded by the real engine, on
+         the lesson fixtures of academy-junit's test jar (ShelfLessons). -->
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-junit</artifactId>
+      <type>test-jar</type>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.springframework.boot</groupId>
+      <artifactId>spring-boot-starter-webmvc-test</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit-junit5</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- Tests skip main, so the log folder comes from here: kalinka.log under target/, never the real home. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <academy.log.folder>${project.build.directory}/test-logs</academy.log.folder>
+            <academy.clips.folder>${project.build.directory}/test-clips</academy.clips.folder>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-failsafe-plugin</artifactId>
+        <configuration>
+          <systemPropertyVariables>
+            <academy.log.folder>${project.build.directory}/test-logs</academy.log.folder>
+            <academy.clips.folder>${project.build.directory}/test-clips</academy.clips.folder>
+          </systemPropertyVariables>
+        </configuration>
+      </plugin>
+      <!-- An executable jar for ./academy. -->
+      <plugin>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-maven-plugin</artifactId>
+        <executions>
+          <execution>
+            <id>repackage</id>
+            <goals>
+              <goal>repackage</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>mutation</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-maven</artifactId>
+            <configuration>
+              <!-- Only the guard's own tests; the other Spring tests add minutes and kill nothing here. -->
+              <targetTests>
+                <param>academy.server.guard.*</param>
+              </targetTests>
+            </configuration>
+            <executions>
+              <!-- The pages built on the server: every page's models with their builders, the exercise locator and the
+                   controller, by their own tests. The threshold is the first measured score, 94 (16 of 17 mutants
+                   killed), rounded down to 5; it is never below 85. -->
+              <execution>
+                <id>page-gate</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>mutationCoverage</goal>
+                </goals>
+                <configuration>
+                  <targetClasses>
+                    <param>academy.server.page.*</param>
+                  </targetClasses>
+                  <targetTests>
+                    <param>academy.server.page.*</param>
+                  </targetTests>
+                  <mutationThreshold>90</mutationThreshold>
+                  <reportsDirectory>${project.build.directory}/pit-reports-page</reportsDirectory>
+                </configuration>
+              </execution>
+              <!-- The clips of a lesson: the list, the captions, the checked video files, their download and the
+                   controller, by their own tests and those of the pages that show them. The threshold is the least a
+                   gate here accepts, 85; it only goes up. -->
+              <execution>
+                <id>clip-gate</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>mutationCoverage</goal>
+                </goals>
+                <configuration>
+                  <targetClasses>
+                    <param>academy.server.clip.*</param>
+                  </targetClasses>
+                  <targetTests>
+                    <param>academy.server.clip.*</param>
+                    <param>academy.server.page.LessonClipsTest</param>
+                    <param>academy.server.page.CourseVideosTest</param>
+                  </targetTests>
+                  <mutationThreshold>85</mutationThreshold>
+                  <reportsDirectory>${project.build.directory}/pit-reports-clip</reportsDirectory>
+                </configuration>
+              </execution>
+              <!-- Opening files in the IDE: the path checks, the launcher, the finder and the controller,
+                   by their own tests. The threshold is the first measured score, 94, rounded down to 5. -->
+              <execution>
+                <id>ide-gate</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>mutationCoverage</goal>
+                </goals>
+                <configuration>
+                  <targetClasses>
+                    <param>academy.server.ide.*</param>
+                  </targetClasses>
+                  <targetTests>
+                    <param>academy.server.ide.*</param>
+                  </targetTests>
+                  <mutationThreshold>90</mutationThreshold>
+                  <reportsDirectory>${project.build.directory}/pit-reports-ide</reportsDirectory>
+                </configuration>
+              </execution>
+              <!-- The diagnose command: what goes in a bundle, the masking, the allowed folders, by their own tests.
+                   First measured score 93 (157 of 168 mutants killed), threshold 90. Measured again at 97 (162 of
+                   166), so the threshold is 95: the score rounded down to 5, only ever raised. Surviving mutants
+                   reviewed:
+                   - BundleContents.courseFolders, the folder filter to "true": equivalent; a file in courses/ has
+                     no src/test/java folder under it, so exerciseFiles skips it before anything is read.
+                   - PortCheck.isFree, the answer after a connection to "false": equivalent; that line already
+                     returns false.
+                   - LearnerQuestion.answerOnTheTerminal, the terminal check negated, and the read line to empty:
+                     not reachable by a test, by design; both run only with a real terminal, and a test process
+                     has none (System.console() is null there, which the null check before them handles).
+                   A mutant that never ends (Masker, a blank name let into the list) counts as detected. -->
+              <execution>
+                <id>diagnose-gate</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>mutationCoverage</goal>
+                </goals>
+                <configuration>
+                  <targetClasses>
+                    <param>academy.server.diagnose.*</param>
+                  </targetClasses>
+                  <targetTests>
+                    <param>academy.server.diagnose.*</param>
+                  </targetTests>
+                  <mutationThreshold>95</mutationThreshold>
+                  <reportsDirectory>${project.build.directory}/pit-reports-diagnose</reportsDirectory>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

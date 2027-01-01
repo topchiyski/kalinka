@@ -1,0 +1,12 @@
+<component name="ProjectRunConfigurationManager">
+  <!-- Starts the Kalinka server from IntelliJ. The academy home is resolved as usual:
+       academy.home, ACADEMY_HOME, academy.local.properties at the repository root, the default profile. -->
+  <configuration default="false" name="Start Kalinka" type="Application" factoryName="Application">
+    <option name="MAIN_CLASS_NAME" value="academy.server.AcademyServerApplication" />
+    <module name="academy-server" />
+    <option name="WORKING_DIRECTORY" value="$PROJECT_DIR$" />
+    <method v="2">
+      <option name="Make" enabled="true" />
+    </method>
+  </configuration>
+</component>

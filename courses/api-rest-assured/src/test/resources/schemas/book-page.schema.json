@@ -1,0 +1,10 @@
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "title": "Page of books",
+  "description": "Exercise rest-assured/08-maintainable-suites-and-final-project/exercise-1: complete this schema.",
+  "type": "object",
+  "required": ["TODO"],
+  "properties": {
+    "TODO": { "description": "replace with the page fields" }
+  }
+}

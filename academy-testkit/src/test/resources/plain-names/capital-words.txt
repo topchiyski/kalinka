@@ -1,0 +1,81 @@
+# Capital words: whole English words that Kalinka's public text writes in capitals, such as a
+# verdict (CAUGHT), a role (ADMIN) or a word of a test condition ID (TEST-CONDITION-...). The plain
+# names check lets them through its acronym gate. A short form never goes here, not even one that
+# stays: a short form goes on keep-list.txt with its full form.
+# One entry per line, two fields separated by a tab: the word, the reason it is written in capitals.
+ABORTED	a test outcome JUnit reports
+ACCESSIBILITY	a word of the accessibility test condition IDs (ACCESSIBILITY-01)
+ADMIN	a role of the Shelf
+ALPHA	a release stage named in the release plan
+ARCHITECTURE	a word of the architecture test condition IDs
+ASSUMPTION	the label of an assumption in the testing documents (ASSUMPTION:)
+BAD	the label of the bad half of a bad and good example in the lessons (// BAD:)
+BETA	a word of the beta objective IDs (BETA-OBJECTIVE-1) and a release stage
+CASE	a word of a document ID
+CAUGHT	a grader verdict
+CHAIN	a word of the supply chain IDs
+CHANGE	a word of the design change IDs (DESIGN-CHANGE-01)
+CHARTER	a word of the exploratory charter IDs (CHARTER-01)
+COMPATIBILITY	a word of the compatibility test condition IDs
+CONDITION	a word of the test condition IDs (TEST-CONDITION-...)
+CONDITIONS	a word of the release verdict GO WITH CONDITIONS
+CONTENT	a word of the content test condition IDs
+CONTRACT	a word of the screen contract test condition IDs (TEST-CONDITION-CONTRACT-01)
+CONTRIBUTING	a file name GitHub looks for (CONTRIBUTING.md)
+CREDIT	a Java constant named in a comment (SkillCard.CREDIT)
+DECISION	a word of the decision IDs (TEST-DECISION-01, DEVOPS-DECISION-01)
+DESIGN	a word of the design change IDs (DESIGN-CHANGE-01)
+DIAGNOSIS	the label of the learner's diagnosis line in the lessons (// DIAGNOSIS:)
+DIAGNOSTICS	a word of the logging and diagnostics test condition IDs
+ENGINE	a word of the grading engine requirement IDs
+ERRORED	a grader verdict
+ESCAPED	a grader verdict
+FAILED	a test outcome
+FORBIDDEN	the Shelf's error code for status 403
+FRONTEND	a word of the front end test condition IDs
+FUNCTIONAL	a word of the requirement IDs (FUNCTIONAL-REQUIREMENT-1)
+FUNDING	a file name GitHub looks for (FUNDING.yml)
+GO	a word of the release verdicts GO and NO GO
+GOOD	the label of the good half of a bad and good example in the lessons (// GOOD:)
+GRADER	a word of the grader rule IDs (GRADER-RULE-1)
+GUIDING	a word of a document ID
+HEADER	a Java constant named in a comment (BugSelector.HEADER)
+HOME	a word of a document ID and of the ACADEMY_HOME variable named in prose
+ISOLATION	a word of the isolation test condition IDs
+JOBS	a word of the server job test condition IDs (TEST-CONDITION-JOBS-01)
+JOURNEY	a word of the journey IDs (JOURNEY-01)
+LESSON	a word of the lesson rule IDs (LESSON-RULE-01)
+LEVEL	a Java constant named in a comment (System.Logger.Level)
+LOG	a word of the event log test condition IDs
+MAJOR	a part of a version number in SemVer's own words
+MINOR	a part of a version number in SemVer's own words
+MONDAY	a day name Java's DayOfWeek writes in capitals
+NO	a word of the release verdict NO GO
+NON	a word of the requirement IDs (NON-FUNCTIONAL-REQUIREMENT-1)
+NOTICE	a file name the Apache License names (NOTICE)
+OBJECTIVE	a word of the beta objective IDs (BETA-OBJECTIVE-1)
+PASS	a check's result line
+PASSED	a test outcome
+PERFORMANCE	a word of the performance test condition IDs
+PRODUCT	a word of the product requirement IDs (PRODUCT-1)
+PROFILE	a word of the DEV PROFILE banner
+PROPERTY	a Java constant named in a comment (AcademyHomeResolver.PROPERTY)
+READER	a role of the Shelf
+REQUIREMENT	a word of the requirement IDs
+RISK	a word of the risk IDs (RISK-01)
+RULE	a word of the rule IDs (GRADER-RULE-1, LESSON-RULE-01)
+SECURITY	a word of the security test condition IDs
+SHELF	a word of the Shelf's test condition IDs (TEST-CONDITION-SHELF-03)
+SUNDAY	a day name Java's DayOfWeek writes in capitals
+SUPPLY	a word of the supply chain IDs
+TABLE	a word of a document ID
+TEST	a word of the test condition and test decision IDs
+THREAT	a word of the threat IDs
+UNAUTHENTICATED	the Shelf's error code for status 401
+UNNECESSARY	a Java constant named in a comment (RoundingMode.UNNECESSARY)
+UNVERIFIED	the mark for a version not yet checked against live documents
+VALID	a word of a document ID
+VERSION	a Java constant named in a comment (Event.VERSION)
+WARNING	a Java constant named in a comment (System.Logger.Level.WARNING)
+WITH	a word of the release verdict GO WITH CONDITIONS
+WRITTEN	a Java constant named in a comment (AppendResult.WRITTEN)

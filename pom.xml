@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Kalinka: root build. Technical design section 5; build contract in docs/devops/pipeline.md. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-parent</artifactId>
+    <version>4.1.3</version>
+    <relativePath/>
+  </parent>
+
+  <groupId>academy</groupId>
+  <artifactId>academy-parent</artifactId>
+  <version>0.1.0-SNAPSHOT</version>
+  <packaging>pom</packaging>
+  <name>Kalinka</name>
+  <description>In-IDE course where a learner's test is graded on whether it catches planted bugs.</description>
+
+  <modules>
+    <module>academy-testkit</module>
+    <module>academy-core</module>
+    <module>academy-junit</module>
+    <module>academy-shelf</module>
+    <module>academy-server</module>
+    <module>courses/api-rest-assured</module>
+  </modules>
+
+  <properties>
+    <!-- D8: Java 25 LTS. spring-boot-starter-parent turns this into maven.compiler.release. -->
+    <java.version>25</java.version>
+    <archunit.version>1.5.1</archunit.version>
+    <jqwik.version>1.10.2</jqwik.version>
+    <json-schema-validator.version>3.0.9</json-schema-validator.version>
+    <pitest.version>1.30.2</pitest.version>
+    <pitest-junit5-plugin.version>1.2.3</pitest-junit5-plugin.version>
+    <!-- 6.0 is the newest REST Assured line with a patch release; Spring Boot 4.1.3 does not manage REST Assured. -->
+    <rest-assured.version>6.0.1</rest-assured.version>
+    <!-- 2.7 is the newest license-maven-plugin line with a patch release. -->
+    <license-maven-plugin.version>2.7.1</license-maven-plugin.version>
+    <!-- Empty: no license override. A check of the license rule sets it on the command line. -->
+    <academy.license.overrideUrl></academy.license.overrideUrl>
+    <!-- Mutation gate defaults; a gated module overrides all three (see the mutation profile). -->
+    <academy.mutation.skip>true</academy.mutation.skip>
+    <academy.mutation.targetClasses>none</academy.mutation.targetClasses>
+    <academy.mutation.threshold>100</academy.mutation.threshold>
+  </properties>
+
+  <dependencyManagement>
+    <dependencies>
+      <dependency>
+        <groupId>academy</groupId>
+        <artifactId>academy-testkit</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>academy</groupId>
+        <artifactId>academy-core</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>academy</groupId>
+        <artifactId>academy-junit</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>academy</groupId>
+        <artifactId>academy-junit</artifactId>
+        <version>${project.version}</version>
+        <type>test-jar</type>
+      </dependency>
+      <dependency>
+        <groupId>academy</groupId>
+        <artifactId>academy-shelf</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <!-- rest-assured and its json-schema-validator at one version (ENGINE-REQUIREMENT-9). -->
+      <dependency>
+        <groupId>io.rest-assured</groupId>
+        <artifactId>rest-assured-bom</artifactId>
+        <version>${rest-assured.version}</version>
+        <type>pom</type>
+        <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>com.tngtech.archunit</groupId>
+        <artifactId>archunit-junit5</artifactId>
+        <version>${archunit.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>net.jqwik</groupId>
+        <artifactId>jqwik</artifactId>
+        <version>${jqwik.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.networknt</groupId>
+        <artifactId>json-schema-validator</artifactId>
+        <version>${json-schema-validator.version}</version>
+      </dependency>
+    </dependencies>
+  </dependencyManagement>
+
+  <build>
+    <pluginManagement>
+      <plugins>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-wrapper-plugin</artifactId>
+          <version>3.3.4</version>
+        </plugin>
+        <plugin>
+          <groupId>org.pitest</groupId>
+          <artifactId>pitest-maven</artifactId>
+          <version>${pitest.version}</version>
+          <dependencies>
+            <dependency>
+              <groupId>org.pitest</groupId>
+              <artifactId>pitest-junit5-plugin</artifactId>
+              <version>${pitest-junit5-plugin.version}</version>
+            </dependency>
+          </dependencies>
+        </plugin>
+        <!-- Reports use JUnit display names, so each test shows its @TestCase ID prefix. -->
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-surefire-plugin</artifactId>
+          <configuration>
+            <!-- Unit tests (*Test) and jqwik property tests (*Properties), test-architecture naming. -->
+            <includes>
+              <include>**/*Test.java</include>
+              <include>**/*Properties.java</include>
+            </includes>
+            <statelessTestsetReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5Xml30StatelessReporter">
+              <usePhrasedTestCaseMethodName>true</usePhrasedTestCaseMethodName>
+            </statelessTestsetReporter>
+            <!-- Safety net: a test that forgets its temporary home still writes under target/. -->
+            <systemPropertyVariables>
+              <academy.home>${project.build.directory}/test-academy-home</academy.home>
+            </systemPropertyVariables>
+            <!-- The full classpath goes into java.class.path, so tests can start child JVMs;
+                 the manifest-only jar also misbehaves with the temp folder and repository on different drives. -->
+            <useManifestOnlyJar>false</useManifestOnlyJar>
+          </configuration>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-failsafe-plugin</artifactId>
+          <configuration>
+            <statelessTestsetReporter implementation="org.apache.maven.plugin.surefire.extensions.junit5.JUnit5Xml30StatelessReporter">
+              <usePhrasedTestCaseMethodName>true</usePhrasedTestCaseMethodName>
+            </statelessTestsetReporter>
+            <systemPropertyVariables>
+              <academy.home>${project.build.directory}/test-academy-home</academy.home>
+            </systemPropertyVariables>
+            <useManifestOnlyJar>false</useManifestOnlyJar>
+          </configuration>
+        </plugin>
+        <!-- D9: Spring Boot 4.1.3 manages x.y.0 releases with no patch for these three;
+             each is pinned to the newest minor line that has a patch release. -->
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-compiler-plugin</artifactId>
+          <version>3.14.1</version>
+          <executions>
+            <!-- Broken Javadoc in main sources is a compile problem; missing Javadoc is checked by a test. -->
+            <execution>
+              <id>default-compile</id>
+              <configuration>
+                <compilerArgs>
+                  <arg>-Xdoclint:all,-missing</arg>
+                  <arg>-Xdoclint/package:academy.*</arg>
+                </compilerArgs>
+              </configuration>
+            </execution>
+          </executions>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-resources-plugin</artifactId>
+          <version>3.3.1</version>
+        </plugin>
+        <plugin>
+          <groupId>org.apache.maven.plugins</groupId>
+          <artifactId>maven-clean-plugin</artifactId>
+          <version>3.4.1</version>
+        </plugin>
+        <!-- Adds the course's src/solutions source set, in its solutions and content profiles only (FUNCTIONAL-REQUIREMENT-17). -->
+        <plugin>
+          <groupId>org.codehaus.mojo</groupId>
+          <artifactId>build-helper-maven-plugin</artifactId>
+          <version>3.6.2</version>
+        </plugin>
+      </plugins>
+    </pluginManagement>
+    <plugins>
+      <!-- License check: fails the build when a dependency's license is not allowed. Allowed: Apache
+           2.0, MIT, MIT-0, BSD 2-Clause and 3-Clause, the Eclipse Distribution License 1.0, ISC, 0BSD,
+           zlib, the Universal Permissive License 1.0 and CC0 1.0; and, after a review of each
+           dependency, the Eclipse Public License 1.0 and 2.0, the Mozilla Public License 2.0 and the
+           CDDL 1.1. Everything else fails, GPL and AGPL included. A dependency with several licenses
+           passes when one of them is allowed. Every scope but system is checked, test included,
+           because learners download the test dependencies. The merges map each spelling found in the
+           dependencies' POMs to one name. Bound to verify, so the generated list never goes into a
+           jar. Forced, so the check runs on every build, also when the generated list is up to date.
+           The sets come from the license review of 5 December 2026. -->
+      <plugin>
+        <groupId>org.codehaus.mojo</groupId>
+        <artifactId>license-maven-plugin</artifactId>
+        <version>${license-maven-plugin.version}</version>
+        <executions>
+          <execution>
+            <id>check-dependency-licenses</id>
+            <phase>verify</phase>
+            <goals>
+              <goal>add-third-party</goal>
+            </goals>
+            <configuration>
+              <force>true</force>
+              <excludedGroups>^academy$</excludedGroups>
+              <excludedScopes>system</excludedScopes>
+              <failOnBlacklist>true</failOnBlacklist>
+              <failOnMissing>true</failOnMissing>
+              <overrideUrl>${academy.license.overrideUrl}</overrideUrl>
+              <licenseMerges>
+                <licenseMerge>Apache License, Version 2.0|The Apache Software License, Version 2.0|Apache Software License, version 2.0|The Apache License, Version 2.0|Apache License Version 2.0|Apache License 2.0|Apache 2.0|Apache-2.0</licenseMerge>
+                <licenseMerge>MIT License|The MIT License|MIT</licenseMerge>
+                <licenseMerge>BSD 2-Clause License|BSD-2-Clause</licenseMerge>
+                <licenseMerge>BSD 3-Clause License|BSD-3-Clause</licenseMerge>
+                <licenseMerge>BSD Zero Clause License|0BSD</licenseMerge>
+                <licenseMerge>Eclipse Distribution License 1.0|EDL 1.0|Eclipse Distribution License - v 1.0</licenseMerge>
+                <licenseMerge>CC0 1.0 Universal|Public Domain, per Creative Commons CC0</licenseMerge>
+                <licenseMerge>Eclipse Public License 2.0|EPL-2.0|EPL 2.0|Eclipse Public License - v 2.0|Eclipse Public License v2.0</licenseMerge>
+                <licenseMerge>Mozilla Public License 2.0|Mozilla Public License, Version 2.0</licenseMerge>
+                <licenseMerge>Common Development and Distribution License 1.1|CDDL/GPLv2+CE</licenseMerge>
+              </licenseMerges>
+              <includedLicenses>Apache License, Version 2.0|MIT License|MIT No Attribution|BSD 2-Clause License|BSD 3-Clause License|Eclipse Distribution License 1.0|ISC License|BSD Zero Clause License|zlib License|Universal Permissive License 1.0|CC0 1.0 Universal|Eclipse Public License 1.0|Eclipse Public License 2.0|Mozilla Public License 2.0|Common Development and Distribution License 1.1</includedLicenses>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <!-- Profiles from the build contract (docs/devops/pipeline.md#build-contract). -->
+  <profiles>
+    <profile>
+      <id>integration</id>
+      <!-- Failsafe runs *IT classes; the plugin version comes from spring-boot-starter-parent. -->
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <executions>
+              <execution>
+                <goals>
+                  <goal>integration-test</goal>
+                  <goal>verify</goal>
+                </goals>
+              </execution>
+            </executions>
+            <configuration>
+              <!-- Nightly tests (@Tag("extended")) run only in the extended profile. -->
+              <excludedGroups>extended</excludedGroups>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <id>content</id>
+      <!-- Every lesson's content checks and planted-bug proofs: set up in courses/api-rest-assured/pom.xml. -->
+    </profile>
+    <profile>
+      <id>mutation</id>
+      <!-- Mutation gate (docs/testing/quality-gates.md#mutation-gate). Off in every module unless the
+           module sets academy.mutation.skip=false with its target classes and threshold; academy-core
+           and academy-server's localhost guard are gated, the other gated packages join later. *IT
+           classes start processes, so they are excluded here and run in the integration profile. -->
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-maven</artifactId>
+            <executions>
+              <execution>
+                <id>mutation-gate</id>
+                <phase>verify</phase>
+                <goals>
+                  <goal>mutationCoverage</goal>
+                </goals>
+              </execution>
+            </executions>
+            <configuration>
+              <skip>${academy.mutation.skip}</skip>
+              <targetClasses>
+                <param>${academy.mutation.targetClasses}</param>
+              </targetClasses>
+              <excludedTestClasses>
+                <param>*IT</param>
+              </excludedTestClasses>
+              <mutationThreshold>${academy.mutation.threshold}</mutationThreshold>
+              <!-- The same safety net as Surefire and Failsafe: PIT's test JVMs never see the real profile. -->
+              <jvmArgs>
+                <value>-Dacademy.home=${project.build.directory}/test-academy-home</value>
+                <value>-Dacademy.clips.folder=${project.build.directory}/test-clips</value>
+              </jvmArgs>
+              <timestampedReports>false</timestampedReports>
+              <outputFormats>
+                <param>HTML</param>
+                <param>XML</param>
+              </outputFormats>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <id>extended</id>
+      <!-- Nightly tests: Failsafe runs only the *IT tests tagged @Tag("extended"), among them PERFORMANCE-03
+           (RebuildPerformanceIT), PERFORMANCE-04 (LogFootprintIT) and PERFORMANCE-05 (ListenerOverheadIT).
+           Ask for this profile alone: the profile integration leaves these tests out, so both together run none.
+           COMPATIBILITY-03 to COMPATIBILITY-05 are planned. -->
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <executions>
+              <execution>
+                <goals>
+                  <goal>integration-test</goal>
+                  <goal>verify</goal>
+                </goals>
+              </execution>
+            </executions>
+            <configuration>
+              <groups>extended</groups>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <profile>
+      <id>sbom</id>
+      <!-- Filled in later: CycloneDX aggregate SBOM at target/bom.json for the release workflow. -->
+    </profile>
+  </profiles>
+</project>

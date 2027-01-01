@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/topchiyski/kalinka/contracts/progress-v1.schema.json",
+  "title": "Kalinka progress, version 1",
+  "description": "The answer of GET /api/progress (technical design 6.4). Later versions only add fields. No value is ever null: an absent value is left out. Rates are counts, never percentages.",
+  "type": "object",
+  "required": ["items", "counts", "courses"],
+  "properties": {
+    "items": {
+      "type": "array",
+      "description": "One entry per item with at least one test.finished since the last reset, sorted by item ID.",
+      "items": { "$ref": "#/$defs/item" }
+    },
+    "counts": {
+      "type": "object",
+      "required": ["events", "items"],
+      "properties": {
+        "events": { "$ref": "#/$defs/count", "description": "test.finished events since the last reset." },
+        "items": { "$ref": "#/$defs/count", "description": "Items with at least one of them." }
+      }
+    },
+    "courses": {
+      "type": "array",
+      "description": "One entry per course in the clone, from the lessons' front-matter.",
+      "items": { "$ref": "#/$defs/course" }
+    },
+    "plan": { "$ref": "#/$defs/plan" },
+    "devProfile": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The academy home, shown only when it is not the default one."
+    }
+  },
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "catch": {
+      "type": "object",
+      "required": ["caught", "total"],
+      "properties": {
+        "caught": { "$ref": "#/$defs/count" },
+        "total": { "$ref": "#/$defs/count" }
+      },
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "required": ["item", "attempts", "lastStatus", "lastBugs", "lastEventId", "lastTs", "complete", "firstAttempt"],
+      "properties": {
+        "item": { "type": "string", "minLength": 1 },
+        "attempts": { "type": "integer", "minimum": 1 },
+        "lastStatus": { "type": "string", "minLength": 1 },
+        "lastBugs": { "type": "array", "items": { "$ref": "#/$defs/bug" } },
+        "lastEventId": { "type": "string", "minLength": 1 },
+        "lastTs": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+        },
+        "complete": {
+          "type": "boolean",
+          "description": "Some attempt caught every visible bug (TEST-CONDITION-API-08)."
+        },
+        "firstAttempt": {
+          "$ref": "#/$defs/catch",
+          "description": "Visible bugs caught by the first attempt only (TEST-CONDITION-API-07)."
+        }
+      }
+    },
+    "bug": {
+      "type": "object",
+      "required": ["id", "verdict", "hidden"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "verdict": { "enum": ["CAUGHT", "ESCAPED", "ERRORED"] },
+        "hidden": { "type": "boolean" },
+        "hint": { "type": "string" }
+      },
+      "if": { "properties": { "hidden": { "const": true } }, "required": ["hidden"] },
+      "then": { "not": { "required": ["hint"] } }
+    },
+    "course": {
+      "type": "object",
+      "required": ["course", "itemsComplete", "itemsTotal", "firstAttempt", "hiddenBugs"],
+      "properties": {
+        "course": { "type": "string", "minLength": 1 },
+        "itemsComplete": { "$ref": "#/$defs/count" },
+        "itemsTotal": { "$ref": "#/$defs/count", "description": "The course's exercises, final project included." },
+        "firstAttempt": { "$ref": "#/$defs/catch" },
+        "hiddenBugs": {
+          "$ref": "#/$defs/catch",
+          "description": "Hidden bugs caught, per exercise by its best attempt."
+        }
+      }
+    },
+    "plan": {
+      "type": "object",
+      "description": "The weekly rhythm, left out when the learner has none. Weeks kept are counted, never consecutive weeks.",
+      "required": ["days", "zone", "thisWeek", "weeksKept"],
+      "properties": {
+        "days": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "enum": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"] }
+        },
+        "time": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+        "zone": { "type": "string", "minLength": 1 },
+        "thisWeek": {
+          "type": "object",
+          "required": ["plannedDays", "practiceDays"],
+          "properties": {
+            "plannedDays": { "$ref": "#/$defs/count" },
+            "practiceDays": { "$ref": "#/$defs/count" }
+          },
+          "additionalProperties": false
+        },
+        "weeksKept": { "$ref": "#/$defs/count" }
+      },
+      "additionalProperties": false
+    }
+  }
+}

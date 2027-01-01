@@ -1,0 +1,622 @@
+/* The one stylesheet of the server-built pages, light only. Colors, type, cards and buttons are the office look's, and
+   each color below says what it is for. No font or file comes from the network: Inter shows where it is installed, and
+   the system's own font elsewhere. */
+
+:root {
+  color-scheme: light;
+  /* Text, titles, the back of the main button and the bar beside its answer. */
+  --text: #1d2433;
+  /* A paragraph beside a title. */
+  --text-soft: #3d4555;
+  /* Labels, states and notes. */
+  --muted: #5e6676;
+  /* The text of a link and the focus ring, never a back. */
+  --link: #1d4ed8;
+  --link-hover: #1e40af;
+  --page: #f7f8fa;
+  --card: #ffffff;
+  /* The line around a card and under the header. */
+  --line: #e4e7eb;
+  /* The lighter line between two rows of a card, and the back of a button that is off. */
+  --row-line: #eef0f3;
+  /* The back of code, of the menu entry of this page, and of a state. */
+  --code-back: #f4f5f7;
+  --current-back: #eef1f5;
+  --state-back: #f1f3f6;
+  /* Kalinka red: the line around the claim. */
+  --claim: #a8122a;
+  /* The development profile's warning, which a learner never sees. */
+  --banner-back: #fff8c5;
+  --banner-text: #3b2300;
+  --banner-line: #d4a72c;
+}
+
+body {
+  margin: 0;
+  background: var(--page);
+  color: var(--text);
+  font-family: "Inter", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+a {
+  color: var(--link);
+}
+
+a:hover {
+  color: var(--link-hover);
+}
+
+code {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: var(--code-back);
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+  padding: 12px 20px;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+.menu a[aria-current="page"] {
+  background: var(--current-back);
+  font-weight: 600;
+}
+
+.server-text {
+  margin: 0 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Both texts are in the page; the state the page script sets decides which one shows. Reconnecting keeps the
+   running text, since the server still answers. */
+.header[data-server-state="running"] .server-stopped,
+.header[data-server-state="reconnecting"] .server-stopped,
+.header[data-server-state="stopped"] .server-running {
+  display: none;
+}
+
+.dev-banner {
+  flex-basis: 100%;
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--banner-back);
+  color: var(--banner-text);
+  border: 1px solid var(--banner-line);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+main {
+  box-sizing: border-box;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 22px;
+}
+
+main h1 {
+  margin: 0 0 16px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.next-item,
+.lessons,
+.lesson-page .exercise {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.next-item {
+  padding: 16px 20px;
+}
+
+.next-label {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.next-lesson {
+  margin: 4px 0;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.next-lesson a {
+  text-decoration: none;
+}
+
+.next-lesson a:hover {
+  text-decoration: underline;
+}
+
+.next-exercise,
+.next-none {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+.course-counts {
+  margin: 0 0 10px;
+  color: var(--text-soft);
+}
+
+.lessons,
+.exercises {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* One row for each lesson: its title, then its exercises with their states. */
+.lesson {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  padding: 9px 16px;
+}
+
+.lesson a {
+  color: var(--text);
+  text-decoration: none;
+}
+
+.lesson a:hover {
+  color: var(--link-hover);
+  text-decoration: underline;
+}
+
+.lesson + .lesson {
+  border-top: 1px solid var(--row-line);
+}
+
+.exercise {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.lesson .exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lesson .exercise {
+  justify-content: flex-end;
+  color: var(--text-soft);
+  font-size: 13px;
+}
+
+.final-project {
+  color: var(--muted);
+}
+
+.exercise-state {
+  padding: 1px 8px;
+  border-radius: 4px;
+  background: var(--state-back);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.claim {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  background: var(--card);
+  border: 2px solid var(--claim);
+  border-radius: 8px;
+}
+
+.claim-label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.claim-text {
+  margin: 0;
+  font-weight: 600;
+}
+
+.lesson-page .exercises {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.lesson-page .exercise {
+  gap: 10px;
+  padding: 16px 20px;
+}
+
+.lesson-page .exercise-words {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pointer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 8px;
+  margin: 0 0 16px;
+  color: var(--text-soft);
+}
+
+.exercise .pointer {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+.open {
+  flex-basis: 100%;
+  min-width: 0;
+}
+
+.open button {
+  min-height: 40px;
+  padding: 0 16px;
+  border: none;
+  border-radius: 6px;
+  background: var(--text);
+  color: var(--card);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* The page turns the button off while the server asks the IDE, which can take some seconds. */
+.open button:disabled {
+  background: var(--row-line);
+  color: var(--muted);
+  cursor: default;
+}
+
+/* What the page says after a press on the button; nothing shows while there is nothing to say. */
+.open-outcome:has(p) {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--text);
+  border-radius: 6px;
+}
+
+.open-outcome p,
+.open-help p {
+  margin: 4px 0;
+}
+
+.open-help {
+  margin-top: 10px;
+  color: var(--text-soft);
+}
+
+.open-help summary {
+  width: fit-content;
+  color: var(--link);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Whether the results are live: the same server state that picks the header's text picks the words here. */
+.connection {
+  margin: -8px 0 16px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.header[data-server-state="running"] ~ main .results-stale,
+.header:not([data-server-state="running"]) ~ main .results-live {
+  display: none;
+}
+
+.results {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* One card for each item that ran: its name, its counts, and a row for each planted bug. */
+.result {
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.result-name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.result-name a {
+  text-decoration: none;
+}
+
+.result-name a:hover {
+  text-decoration: underline;
+}
+
+.result-name code {
+  font-weight: 400;
+}
+
+.result-exercise {
+  color: var(--text-soft);
+  font-weight: 400;
+}
+
+.result-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.result-caught {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.bugs {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+}
+
+.bug,
+.run-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 7px 0;
+  border-top: 1px solid var(--row-line);
+}
+
+.run-note {
+  margin: 10px 0 0;
+}
+
+.bug-hidden {
+  color: var(--muted);
+}
+
+/* The hint stands under the verdict's words, past the sign and its gap. */
+.bug-hint {
+  flex-basis: 100%;
+  margin: 0;
+  padding-left: 24px;
+  color: var(--text-soft);
+}
+
+/* The sign beside a verdict or a run's state: a full circle, an empty circle, an empty square or a bar. The words
+   beside it say the same, so no meaning rests on a color or a shape alone. */
+.sign {
+  box-sizing: border-box;
+  flex: none;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--claim);
+  border-radius: 50%;
+}
+
+.sign-caught {
+  background: var(--claim);
+}
+
+.sign-errored {
+  border-color: var(--muted);
+  border-radius: 0;
+}
+
+.sign-not-graded {
+  height: 4px;
+  border-color: var(--muted);
+  border-radius: 0;
+}
+
+.results-empty {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+/* A step that has a clip: the step's name, a quiet button, and the player once the learner asks for it. */
+.clip {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.clip-step {
+  margin: 0 0 10px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.clip-box > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clip-box > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The play sign, drawn here so that no picture is loaded; an open clip has no sign. */
+.clip-box:not([open]) > summary::before {
+  content: "";
+  border-style: solid;
+  border-width: 6px 0 6px 10px;
+  border-color: transparent transparent transparent var(--text);
+}
+
+details[open] > summary > .when-closed,
+details:not([open]) > summary > .when-open {
+  display: none;
+}
+
+.clip video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 10px 0;
+  background: var(--text);
+  border-radius: 6px;
+}
+
+.clip-failed {
+  margin: 0 0 10px;
+  color: var(--text-soft);
+}
+
+.clip-words > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--link);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.clip-words > summary::-webkit-details-marker {
+  display: none;
+}
+
+.clip-words p {
+  margin: 0;
+  padding: 12px 14px;
+  background: var(--code-back);
+  border-radius: 6px;
+  color: var(--text-soft);
+}
+
+/* The course videos: the question on Today, and the quiet offer on Lessons and on a lesson page. */
+.videos-card {
+  margin: 0 0 16px;
+  padding: 16px 20px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.videos-line {
+  margin: 0 0 16px;
+}
+
+.videos-choice {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.videos-choice input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+}
+
+.videos-note {
+  margin: 6px 0 12px;
+  color: var(--text-soft);
+}
+
+.videos-card button,
+.videos-line button {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--card);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.videos-card button {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--card);
+}
+
+.videos-card button:disabled,
+.videos-line button:disabled {
+  border-color: var(--row-line);
+  background: var(--row-line);
+  color: var(--muted);
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 3px solid var(--link);
+  outline-offset: 2px;
+}

@@ -1,0 +1,29 @@
+name: Lesson feedback
+description: Something in a lesson is unclear or wrong
+title: "[Lesson] "
+labels: ["area:content"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for telling us. If a lesson confused you, the lesson needs work.
+  - type: input
+    id: item
+    attributes:
+      label: Lesson ID
+      description: For example rest-assured/03-collections-and-pagination, or an item ID such as rest-assured/03-collections-and-pagination/exercise-1
+    validations:
+      required: true
+  - type: textarea
+    id: unclear
+    attributes:
+      label: What was unclear or wrong
+      description: Quote the sentence or code if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true

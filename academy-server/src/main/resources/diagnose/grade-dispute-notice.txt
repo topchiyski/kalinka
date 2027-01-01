@@ -1,0 +1,9 @@
+About the grade dispute bundle:
+It holds Kalinka's log files, the newest lines of your event log, the newest verdict of each item and a short report on your setup.
+It also holds the end of each of the launcher's files from the target folder of your Kalinka clone, at most 1 MB each: academy-launcher.log, academy-build.log, academy-self-test-maven.log and academy-server.log.
+It holds your exercise files only if you say yes below.
+Your user name, your computer's name and anything that looks like a password or a token are masked in every file.
+Send it only to feedback@kalinka.academy, never to a public issue.
+It is used to check this one grade and is then deleted, at the latest 90 days after it arrives.
+Your code is read for this dispute only. It is never published or reused in the course without your separate written permission.
+The privacy note is docs/privacy.md in your copy of Kalinka.

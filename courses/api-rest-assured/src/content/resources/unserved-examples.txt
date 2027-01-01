@@ -1,0 +1,2 @@
+# Examples the Shelf cannot serve yet. One per line: <test class>#<method> <item>.
+# The list only shrinks. When an example passes on the bug-free Shelf, the build fails until its line is deleted.

@@ -1,0 +1,3 @@
+# Known document gaps for DocsConsistencyTest rules 1 and 2, approved by the maintainer.
+# Format: <rule> <ID> <finding>. Same ratchet as pending-test-ids.txt:
+# an entry that is no longer a gap fails the build, so fix the document and delete the line.

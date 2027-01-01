@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<div th:fragment="results-list" class="results">
+  <p class="results-empty" th:if="${results.nothingYet()}" th:text="#{results.empty}"></p>
+  <article class="result" th:each="run : ${results.runs()}" th:attr="data-item=${run.item()}">
+    <h2 class="result-name">
+      <a th:each="lesson : ${run.lessonShown()}" th:href="${lesson.address()}" th:text="${lesson.title()}"></a>
+      <span class="result-exercise" th:each="number : ${run.numberShown()}"
+            th:text="#{exercise.words(${number})}"></span>
+      <code th:each="item : ${run.itemShown()}" th:text="${item}"></code>
+    </h2>
+    <p class="result-facts">
+      <span class="result-caught" th:if="${run.counted()}"
+            th:text="#{results.caught(${run.caught()}, ${run.bugs().size()})}"></span>
+      <span th:text="#{results.attempts(${run.attempts()})}"></span>
+      <span th:text="#{results.status(${run.status()})}"></span>
+    </p>
+    <p class="run-note" th:each="note : ${run.state().noteShown()}">
+      <span class="sign" aria-hidden="true" th:classappend="${note.sign()}"></span>
+      <strong th:text="#{__${note.words()}__}"></strong>
+      <span th:text="#{__${note.why()}__}"></span>
+    </p>
+    <ul class="bugs" th:if="${run.counted()}">
+      <li class="bug" th:each="bug : ${run.bugs()}">
+        <span class="sign" aria-hidden="true" th:classappend="${bug.verdict().sign()}"></span>
+        <strong class="verdict" th:text="#{__${bug.verdict().words()}__}"></strong>
+        <code class="bug-id" th:text="${bug.id()}"></code>
+        <span class="bug-hidden" th:if="${bug.hidden()}" th:text="#{results.hidden}"></span>
+        <p class="bug-hint" th:each="hint : ${bug.hintShown()}" th:text="#{results.hint(${hint})}"></p>
+      </li>
+    </ul>
+  </article>
+</div>
+</body>
+</html>

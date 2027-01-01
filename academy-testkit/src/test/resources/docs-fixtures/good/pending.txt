@@ -1,0 +1,6 @@
+# Fixture pending ledger
+TEST-CONDITION-ALPHA-02 S10
+GammaTest S10
+JOURNEY-01 S18
+j01-journey.spec.ts S18
+ratchet:academy-core-archunit-failOnEmptyShould S10

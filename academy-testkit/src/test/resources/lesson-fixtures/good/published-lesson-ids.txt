@@ -1,0 +1,12 @@
+# The fixture course's published lesson and item IDs, for LessonIdConsistencyTest.
+fixture/01-fixture-lesson
+fixture/01-fixture-lesson/real-incident-1
+fixture/01-fixture-lesson/theory-1
+fixture/01-fixture-lesson/example-1
+fixture/01-fixture-lesson/bad-and-good-example-1
+fixture/01-fixture-lesson/common-mistake-1
+fixture/01-fixture-lesson/prediction-1
+fixture/01-fixture-lesson/exercise-1
+fixture/01-fixture-lesson/red-test-1
+fixture/01-fixture-lesson/solution-1
+fixture/01-fixture-lesson/takeaway-1

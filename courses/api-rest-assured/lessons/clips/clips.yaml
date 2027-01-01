@@ -1,0 +1,112 @@
+# The clips of this course's lessons: short videos a learner can watch instead of reading a step.
+#
+# One entry per clip:
+#   - item: rest-assured/01-first-request/theory-1    the step it shows, by its ID in the lesson's front-matter
+#     version: 1                                      1 for the first one; a fixed clip gets the next number
+#     seconds: 50                                     how long it runs
+#     bytes: 4200000                                  the exact size of its video file, 50000000 at the most
+#     sha256: 64 hexadecimal digits, lower case       the checksum of its video file
+#     release: clips-2027-01-04                       the tag of the release on GitHub that holds its video file
+#
+# The video file is never in this repository. Its name follows from the entry: 01-first-request-theory-1-v1.mp4. Its
+# captions are here, beside this list, under the same name with .vtt: they are the words the page shows too.
+#
+# At most three clips in a lesson, at its real incident, its theory and its examples, never at an exercise. A step with
+# no clip shows nothing. The build refuses an entry that breaks a rule.
+clips:
+  - item: rest-assured/01-first-request/real-incident-1
+    version: 1
+    seconds: 40
+    bytes: 991303
+    sha256: "192b7cd0f695fb3f2fab47a781c02b056b0c0ce76c8a4b7a86c5cc3a45921656"
+    release: clips-2027-01-04
+  - item: rest-assured/01-first-request/theory-1
+    version: 1
+    seconds: 41
+    bytes: 993959
+    sha256: "16de88ce30a2ea3ab4703c68e4c69303b9fa3887fdb18bc2c185b43c9ca382af"
+    release: clips-2027-01-04-theory
+  - item: rest-assured/02-response-bodies/real-incident-1
+    version: 1
+    seconds: 40
+    bytes: 1016802
+    sha256: "66d1c2c4e19f1f722feb64839ca7ce4fe910d2de02b56d5ab20ceb3f68716ffa"
+    release: clips-2027-01-04
+  - item: rest-assured/02-response-bodies/theory-1
+    version: 1
+    seconds: 41
+    bytes: 991976
+    sha256: "1e6d7fc71205df1e3524b8c7362cb18ea22b81a56917ffdf99eacdd5ac9687e4"
+    release: clips-2027-01-04-theory
+  - item: rest-assured/03-collections-and-pagination/real-incident-1
+    version: 1
+    seconds: 47
+    bytes: 1237165
+    sha256: "04115f0061af13762705e1cb8d15f7bbc370f86ee5ee2ac512836a7c54ee9806"
+    release: clips-2027-01-04
+  - item: rest-assured/03-collections-and-pagination/theory-1
+    version: 1
+    seconds: 41
+    bytes: 963661
+    sha256: "df515c031aad663a7eb9dbca9e90da17d7e1a62913ba281e5b1528ef349fcb55"
+    release: clips-2027-01-04-theory
+  - item: rest-assured/04-creating-resources/real-incident-1
+    version: 1
+    seconds: 35
+    bytes: 883472
+    sha256: "f4c113af79f7f4907877726110171c8303f176ce20f34e6441c96a77ed4009ad"
+    release: clips-2027-01-04
+  - item: rest-assured/04-creating-resources/theory-1
+    version: 1
+    seconds: 42
+    bytes: 1024565
+    sha256: "873eef2a2480fdb22c61906a83d70d47cb13e260870e4eabf9abe022d170a432"
+    release: clips-2027-01-04-theory
+  - item: rest-assured/05-negative-and-boundary-tests/real-incident-1
+    version: 1
+    seconds: 41
+    bytes: 1005896
+    sha256: "89776397a6963000dadee0c264d7d9faa2254300c838a606ec03c8eb04725055"
+    release: clips-2027-01-04
+  - item: rest-assured/05-negative-and-boundary-tests/theory-1
+    version: 1
+    seconds: 30
+    bytes: 733111
+    sha256: "4ec3fef134455c7f20a3885e550103febddcb4bb921f7628f5bd4de801c7f9a1"
+    release: clips-2027-01-04-theory
+  - item: rest-assured/06-updates-deletes-and-isolation/real-incident-1
+    version: 1
+    seconds: 39
+    bytes: 961935
+    sha256: "8b72a57489fef662953278f8bae4ee4bf0ccdd55596987d2d5a62b8cc3ef1230"
+    release: clips-2027-01-04
+  - item: rest-assured/06-updates-deletes-and-isolation/theory-1
+    version: 1
+    seconds: 33
+    bytes: 795647
+    sha256: "98f35cd3cc375532c3ab7a1623feecba6b03639cdadf58b69a96a3b941e2618e"
+    release: clips-2027-01-04-theory
+  - item: rest-assured/07-authentication-and-authorization/real-incident-1
+    version: 1
+    seconds: 37
+    bytes: 908945
+    sha256: "0cbde8db70cf3fb63c1bc60f8ebb21ce3ebff8355e88ff5f6111a27eb53a90b6"
+    release: clips-2027-01-04
+  - item: rest-assured/07-authentication-and-authorization/theory-1
+    version: 1
+    seconds: 38
+    bytes: 858108
+    sha256: "fb64263fdda0cb741c894ca83d6dd97e778c889f4fa76a52565c533afcbdf6bb"
+    release: clips-2027-01-04-theory
+  - item: rest-assured/08-maintainable-suites-and-final-project/real-incident-1
+    version: 1
+    seconds: 39
+    bytes: 1006079
+    sha256: "46c18760c68a7fdc8bb1784ea84b2da78d592393e1ef68d78b986db8c0e8aec2"
+    release: clips-2027-01-04
+  - item: rest-assured/08-maintainable-suites-and-final-project/theory-1
+    version: 1
+    seconds: 33
+    bytes: 815378
+    sha256: "2421ee6a2df68ab92ff9597d13927160dee58d63efd024ccf23de40bebb2d338"
+    release: clips-2027-01-04-theory

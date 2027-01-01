@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.562
+In 2020, almost sixteen thousand positive COVID results were missing from Public
+
+00:00:05.582 --> 00:00:07.590
+Health England's daily figures.
+
+00:00:07.610 --> 00:00:12.513
+The agency said that some files had grown past the largest size its loading step
+
+00:00:12.533 --> 00:00:13.190
+could take.
+
+00:00:13.210 --> 00:00:16.050
+A list can be wrong in five ways.
+
+00:00:16.070 --> 00:00:17.410
+Wrong items.
+
+00:00:17.430 --> 00:00:18.660
+Missing items.
+
+00:00:18.680 --> 00:00:19.900
+Extra items.
+
+00:00:19.920 --> 00:00:21.010
+Wrong order.
+
+00:00:21.030 --> 00:00:22.500
+Wrong counters.
+
+00:00:22.520 --> 00:00:26.200
+A test that says "the list is not empty" catches none of them.
+
+00:00:26.220 --> 00:00:28.540
+So check the whole page at once.
+
+00:00:28.560 --> 00:00:31.170
+25 books, 4 on a page.
+
+00:00:31.190 --> 00:00:34.950
+Page two holds 5, 6, 7, 8.
+
+00:00:34.970 --> 00:00:37.230
+Exactly those, in that order.
+
+00:00:37.250 --> 00:00:38.970
+That catches the first four.
+
+00:00:38.990 --> 00:00:40.990
+The counters need a check of their own.
+
+00:00:41.010 --> 00:00:42.920
+Then test the last page.
+
+00:00:42.940 --> 00:00:45.000
+It is the only one that can be short.

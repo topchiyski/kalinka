@@ -1,0 +1,2 @@
+# Catalog bugs the Shelf does not implement yet. One per line: <bug ID> <item>.
+# The list only shrinks. When the Shelf implements a bug, the build fails until its line is deleted.

@@ -1,0 +1,71 @@
+name: Bug report
+description: Report a failure in Kalinka (wrong verdict, setup problem, lost progress, UI or lesson defect)
+title: "[Bug] "
+labels: ["type:bug", "status:triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Severity definitions: docs/testing/defect-management.md#severity
+        Please never paste your events.jsonl here; it may contain your user name or paths.
+        For a setup problem, attach a setup bundle made by ./academy diagnose (.\academy.cmd diagnose on Windows), after you have opened it and looked inside. See docs/diagnostic-bundle.md.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Grading verdict (caught / escaped / errored looks wrong)
+        - Setup (./academy, JDK, IntelliJ)
+        - Progress (lost, wrong, reset)
+        - Browser UI
+        - Lesson content or hint
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Your estimate of severity
+      description: Triage may change it.
+      options:
+        - "S1 Critical: wrong verdict, data loss or leak, unusable on my platform"
+        - "S2 Major: blocks my progress, no workaround"
+        - "S3 Minor: wrong or confusing, with a workaround"
+        - "S4 Trivial: cosmetic"
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Lesson or exercise ID
+      description: For example rest-assured/03-collections-and-pagination/exercise-2 (shown in the lesson header and in the test name)
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+      description: Include the IDE output and a screenshot of the results page if relevant.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: "OS, JDK (java -version), IntelliJ version, browser, commit SHA (git rev-parse --short HEAD)"
+    validations:
+      required: true

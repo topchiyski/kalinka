@@ -1,0 +1,52 @@
+# Static analysis with CodeQL for Java and TypeScript. See docs/devops/supply-chain.md.
+name: codeql
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 3 * * 1" # weekly, catches new queries on unchanged code
+
+permissions:
+  contents: read
+
+jobs:
+  analyze:
+    name: analyze (${{ matrix.language }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      security-events: write
+    strategy:
+      fail-fast: false
+      matrix:
+        language: [java-kotlin, javascript-typescript]
+    steps:
+      # Code scanning needs a public repository. A private copy skips the steps below, so the
+      # job still reports under both matrix names. The event of a scheduled run is not
+      # documented to carry the repository, so the visibility is read from the API.
+      - name: Read repository visibility
+        id: visibility
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          visibility="$(gh api "repos/${GITHUB_REPOSITORY}" --jq .visibility)"
+          echo "Repository visibility: ${visibility}"
+          if [ "${visibility}" = "public" ]; then echo "public=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: steps.visibility.outputs.public == 'true'
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        if: steps.visibility.outputs.public == 'true'
+        with:
+          languages: ${{ matrix.language }}
+          build-mode: none # works for the Java 25 sources: alerts land in every module
+          config-file: ./.github/codeql/codeql-config.yml # paths-ignore needs build-mode: none for Java
+          queries: security-and-quality
+      - uses: github/codeql-action/analyze@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        if: steps.visibility.outputs.public == 'true'
+        with:
+          category: /language:${{ matrix.language }}

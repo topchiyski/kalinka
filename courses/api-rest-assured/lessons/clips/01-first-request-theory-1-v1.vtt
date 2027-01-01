@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.268
+This test sends a request, gets a response, and checks that the response is not
+
+00:00:05.287 --> 00:00:05.580
+null.
+
+00:00:05.600 --> 00:00:06.600
+It is green.
+
+00:00:06.620 --> 00:00:09.730
+Now the service answers 500, an error.
+
+00:00:09.750 --> 00:00:10.820
+Still green.
+
+00:00:10.840 --> 00:00:15.630
+REST Assured gives you a response object for every answer, an error included.
+
+00:00:15.650 --> 00:00:17.710
+So this check can never fail.
+
+00:00:17.730 --> 00:00:19.830
+Given sets the request up.
+
+00:00:19.850 --> 00:00:21.170
+When sends it.
+
+00:00:21.190 --> 00:00:22.990
+Then checks what came back.
+
+00:00:23.010 --> 00:00:28.450
+After then, say what the specification promises: status 200, and JSON.
+
+00:00:28.470 --> 00:00:30.620
+This is how Kalinka grades.
+
+00:00:30.640 --> 00:00:35.459
+Your test runs once against the bug-free Shelf, and once against each planted
+
+00:00:35.479 --> 00:00:35.710
+bug.
+
+00:00:35.730 --> 00:00:36.990
+Green on the first.
+
+00:00:37.010 --> 00:00:38.760
+Red on every bug.

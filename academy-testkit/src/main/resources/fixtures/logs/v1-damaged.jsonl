@@ -1,0 +1,7 @@
+{"v":1,"type":"fixture.header","fixture":"v1-damaged.jsonl","note":"test data, not learner data"}
+{"v":1,"id":"0f0e5a1c-7b1d-4c55-9a51-1f3c2a000011","ts":"2026-11-16T11:00:00.000Z","type":"lesson.viewed","source":"server","session":"fixture-server-2","item":"rest-assured/01-first-request/theory-1"}
+{"v":1,"id":"0f0e5a1c-7b1d-4c55-9a51-1f3c2a000012","ts":"2026-11-16T11:00:01.000Z","type":"test.fini
+{"v":1,"id":"0f0e5a1c-7b1d-4c55-9a51-1f3c2a000013","ts":"2026-11-16T11:00:02.000Z","type":"badge.awarded","source":"server","session":"fixture-server-2","badge":"first-green"}
+{"v":2,"id":"0f0e5a1c-7b1d-4c55-9a51-1f3c2a000014","ts":"2026-11-16T11:00:03.000Z","type":"test.finished","source":"ide","session":"fixture-session-3","item":"rest-assured/01-first-request/exercise-1","status":"PASSED","durationMs":5,"bugs":[],"error":null}
+{"v":1,"id":"0f0e5a1c-7b1d-4c55-9a51-1f3c2a000015","ts":"2026-11-16T11:00:04.000Z","type":"plan.set","source":"server","session":"fixture-server-2"}
+{"v":1,"id":"0f0e5a1c-7b1d-4c55-9a51-1f3c2a000016","ts":"2026-11-16T11:00:05.000Z","type":"lesson.vie

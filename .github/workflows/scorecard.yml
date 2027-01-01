@@ -1,0 +1,55 @@
+# OpenSSF Scorecard: public, repeatable evidence of supply-chain hygiene. See docs/devops/supply-chain.md.
+name: scorecard
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "23 4 * * 2"
+  workflow_dispatch:
+
+permissions: read-all
+
+jobs:
+  # Scorecard publishes for public repositories only, so a private copy skips the analysis job.
+  # The visibility is read in its own job: Scorecard rejects results from a job with run steps,
+  # and the event of a scheduled run is not documented to carry the repository.
+  visibility:
+    name: visibility
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    outputs:
+      public: ${{ steps.read.outputs.public }}
+    steps:
+      - name: Read repository visibility
+        id: read
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          visibility="$(gh api "repos/${GITHUB_REPOSITORY}" --jq .visibility)"
+          echo "Repository visibility: ${visibility}"
+          if [ "${visibility}" = "public" ]; then echo "public=true" >> "$GITHUB_OUTPUT"; fi
+
+  analysis:
+    name: analysis
+    needs: [visibility]
+    if: needs.visibility.outputs.public == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      security-events: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ossf/scorecard-action@23f22cd43608bae7a1f1fa2603d7314dee9538a5 # v2.6.0
+        with:
+          results_file: results.sarif
+          results_format: sarif
+          publish_results: true
+      - uses: github/codeql-action/upload-sarif@1bd86f2fdb4b86187fa4059f16f31a3202acc9ea # v4.39.4
+        with:
+          sarif_file: results.sarif

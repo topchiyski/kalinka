@@ -1,0 +1,1 @@
+A person wrote this note about the sut, so the check reads it.

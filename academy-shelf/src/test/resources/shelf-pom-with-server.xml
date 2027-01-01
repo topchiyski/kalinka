@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fixture for ShelfDependenciesTest: a copy of academy-shelf's pom with a dependency on academy-server added. Never built. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>academy</groupId>
+    <artifactId>academy-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>academy-shelf</artifactId>
+  <name>academy-shelf</name>
+
+  <properties>
+    <!-- Mutation gate on the Shelf's handler, its planted bugs and the guard's rules
+         (quality-gates.md): the measured score rounded down to the nearest 5, never below 90,
+         and every GuardRules mutant killed. Measured after a clean build: 335 mutants, 330 KILLED
+         and 1 TIMED_OUT (99 %), GuardRules 30 of 30 KILLED. The 4 SURVIVED: 2 remove the reset's
+         effect (the call to Shelf.reset and its Map.clear), which no endpoint can observe until
+         one creates a book; 2 return 0 from hashCode, which the contract allows. Threshold 95. -->
+    <academy.mutation.skip>false</academy.mutation.skip>
+    <academy.mutation.targetClasses>academy.shelf.*</academy.mutation.targetClasses>
+    <academy.mutation.threshold>95</academy.mutation.threshold>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-server</artifactId>
+    </dependency>
+    <!-- Jackson 3 (tools.jackson), managed by the Spring Boot BOM, as in academy-core. -->
+    <dependency>
+      <groupId>tools.jackson.core</groupId>
+      <artifactId>jackson-databind</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-testkit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit-junit5</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+</project>

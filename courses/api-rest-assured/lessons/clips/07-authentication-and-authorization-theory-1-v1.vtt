@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:04.370
+Until this lesson, Kalinka sent an admin token with your requests.
+
+00:00:04.390 --> 00:00:07.430
+From now on, your test chooses who is calling.
+
+00:00:07.450 --> 00:00:09.170
+Who may delete a book?
+
+00:00:09.190 --> 00:00:14.450
+You test three callers on the same book: no token, a reader, and the admin.
+
+00:00:14.470 --> 00:00:17.190
+Let the admin go first, and the book is gone.
+
+00:00:17.210 --> 00:00:22.170
+If the service forgot to check the other two, they now get 404, not found.
+
+00:00:22.190 --> 00:00:23.750
+It looks like a refusal.
+
+00:00:23.770 --> 00:00:24.810
+It is not one.
+
+00:00:24.830 --> 00:00:29.240
+So the callers who must not get in go first, while the book still exists.
+
+00:00:29.260 --> 00:00:31.160
+No token: 401.
+
+00:00:31.180 --> 00:00:32.960
+A reader: 403.
+
+00:00:32.980 --> 00:00:35.260
+Then the admin: 204.

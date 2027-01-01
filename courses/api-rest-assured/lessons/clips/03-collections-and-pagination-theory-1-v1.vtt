@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.900
+You ask Shelf for the books of one author.
+
+00:00:02.920 --> 00:00:05.270
+Every book that comes back is hers.
+
+00:00:05.290 --> 00:00:06.850
+So the filter works...
+
+00:00:06.870 --> 00:00:07.580
+right?
+
+00:00:07.600 --> 00:00:08.860
+Not proved.
+
+00:00:08.880 --> 00:00:11.710
+This check looks only at the books that came back.
+
+00:00:11.730 --> 00:00:14.040
+It says nothing about a book that is missing.
+
+00:00:14.060 --> 00:00:16.200
+It even passes on an empty list.
+
+00:00:16.220 --> 00:00:18.690
+No books, so no wrong author.
+
+00:00:18.710 --> 00:00:21.170
+So add the exact books you expect.
+
+00:00:21.190 --> 00:00:26.740
+In Shelf, Mira Ivanova has four: 1, 6, 11 and 16.
+
+00:00:26.760 --> 00:00:29.020
+Check those, and check the total.
+
+00:00:29.040 --> 00:00:31.090
+Now the test has two eyes.
+
+00:00:31.110 --> 00:00:34.890
+If the filter is ignored, books by other authors turn it red.
+
+00:00:34.910 --> 00:00:38.290
+If one of her books is lost, the ids turn it red.

@@ -1,0 +1,24 @@
+# The old forms: short forms Kalinka once used and renamed to whole words. PlainNamesTest fails on
+# any of them in a public file. This list lives with the breaking fixtures because the fixtures
+# folder is the only place allowed to hold an old form.
+# One entry per line, three fields separated by tabs: where to look, the form, what to write instead.
+#   word       a whole word anywhere (names, code, prose, other text), as a regular expression
+#              over the lowercase word
+#   name_word  a whole word of a file, folder or Java name only, because in prose it is often English
+#              ("so" is left out: in Java names it is English, and the JDK names setSoTimeout)
+#   text       a regular expression found anywhere in a line of any file
+word	sut	the Shelf, or systemUnderTest in code
+word	anon	anonymous
+word	ra|ra0[1-8]|ra99	rest-assured for the course, or lesson-NN for a lesson
+word	fx|fx01	fixture
+word	pt01	Performance01
+word	l0[1-8]	lessonNN, or LessonNN
+word	(th|eg|bg|mx|ex|so|tk|rc|pr|fr)[1-9][0-9]*	the item kind in words and its number, for example exercise-1
+name_word	th|eg|bg|mx|ex|tk|rc|pr|fr	the item kind in words, for example exercise
+text	\b(TC|FR|NFR)-[A-Z0-9]	TEST-CONDITION-, FUNCTIONAL-REQUIREMENT- or NON-FUNCTIONAL-REQUIREMENT-
+text	\bGR-RULE	GRADER-RULE
+text	\b(ER|ST|PT|CP|AT|EX|DV|TD|DCR|SC|BO)-[0-9]	the prefix in words, for example ENGINE-REQUIREMENT-1
+text	\b[TJRPL]-[0-9]{2}\b	the prefix in words, for example JOURNEY-01
+text	^\s*type: (th|eg|bg|mx|ex|so|tk|rc|pr|fr)\s*$	type: and the item kind in words, for example type: exercise
+text	suites-and-boss	suites-and-final-project
+text	\b(L[0-2]|M[12])\b	level 0 to level 2, or Module 1 and Module 2

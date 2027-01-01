@@ -1,0 +1,41 @@
+# Phrases for lint rule LESSON-RULE-17 (praise the catch, not the person): none of them appears in what a
+# learner reads. Matched the same way as pressure-phrases.txt.
+
+# praise of the person
+you are a natural
+natural talent
+born tester
+you are smart
+so smart
+genius
+you are brilliant
+you are amazing
+you are talented
+you are a star
+rockstar
+rock star
+superstar
+ninja
+proud of you
+you nailed it
+you crushed it
+you are the best
+
+# blame of the person
+you are bad at
+you failed
+shame on you
+you should have known
+you are lazy
+too lazy to
+you were sloppy
+sloppy of you
+careless of you
+stupid
+idiot
+silly mistake
+rookie mistake
+beginner's mistake
+noob
+not smart enough
+not cut out for

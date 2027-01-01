@@ -1,0 +1,1 @@
+A test report holds this note about the sut, so the check leaves it out.

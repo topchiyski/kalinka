@@ -1,0 +1,272 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Course 1: lesson markdown and lesson tests. Test dependencies per ENGINE-REQUIREMENT-9
+     (FUNCTIONAL-REQUIREMENT-19).
+     Test sources compile on every build; the tests run only with -Dacademy.course.tests.skip=false
+     (the academy self-test does that) until a later change enables them. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>academy</groupId>
+    <artifactId>academy-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+    <relativePath>../../pom.xml</relativePath>
+  </parent>
+
+  <artifactId>api-rest-assured</artifactId>
+  <name>courses/api-rest-assured</name>
+
+  <properties>
+    <!-- Lesson tests run only on request until a later change enables them. -->
+    <academy.course.tests.skip>true</academy.course.tests.skip>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-junit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- The Shelf the grading engine starts inside the test JVM when no Kalinka server runs. It
+         adds the Shelf and Jackson (already here through academy-junit) and the JDK's HTTP server. -->
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-shelf</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- rest-assured and json-schema-validator at one version through rest-assured-bom (root pom). -->
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>rest-assured</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>json-schema-validator</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-surefire-plugin</artifactId>
+        <configuration>
+          <skipTests>${academy.course.tests.skip}</skipTests>
+          <!-- Opts out of the root pom's academy.home safety net: a learner's lesson run must write
+               to the learner's profile (ACADEMY_HOME, academy.local.properties or the default),
+               never to target/. -->
+          <systemPropertyVariables combine.self="override"/>
+        </configuration>
+      </plugin>
+    </plugins>
+  </build>
+
+  <!-- FUNCTIONAL-REQUIREMENT-17: the reference solutions in src/solutions compile and run only in these
+       two profiles, so they never sit next to the learner's exercises. Both put the root pom's
+       academy.home under target/ back, so a solution run never records to the learner's profile. -->
+  <profiles>
+    <profile>
+      <id>solutions</id>
+      <properties>
+        <academy.course.tests.skip>false</academy.course.tests.skip>
+      </properties>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>build-helper-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>solution-sources</id>
+                <goals>
+                  <goal>add-test-source</goal>
+                  <goal>add-test-resource</goal>
+                </goals>
+                <configuration>
+                  <sources>
+                    <source>src/solutions/java</source>
+                  </sources>
+                  <resources>
+                    <resource>
+                      <directory>src/solutions/resources</directory>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <!-- This profile compiles every lesson's reference solution and runs lesson 01's against its
+                   planted bugs; the content profile runs every lesson's against every planted bug. -->
+              <includes combine.self="override">
+                <include>academy/restassured/lesson01/*SolutionTest.java</include>
+              </includes>
+              <systemPropertyVariables combine.self="override">
+                <academy.home>${project.build.directory}/test-academy-home</academy.home>
+              </systemPropertyVariables>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+    <!-- The content checks in src/content (TEST-CONDITION-CONTENT-10) compile and run only here, and they
+         run alone: the includes keep the learner's scaffolds, which fail on purpose, out of the build. -->
+    <profile>
+      <id>content</id>
+      <properties>
+        <academy.course.tests.skip>false</academy.course.tests.skip>
+      </properties>
+      <dependencies>
+        <!-- For @TestCase and RepoRoot in the content checks; the learner's classpath does not change. -->
+        <dependency>
+          <groupId>academy</groupId>
+          <artifactId>academy-testkit</artifactId>
+          <scope>test</scope>
+        </dependency>
+        <!-- For the lesson front-matter reader in the content checks, with the YAML library it reads
+             with; a test-jar brings no test-scope dependency of its own. -->
+        <dependency>
+          <groupId>academy</groupId>
+          <artifactId>academy-testkit</artifactId>
+          <version>${project.version}</version>
+          <type>test-jar</type>
+          <scope>test</scope>
+        </dependency>
+        <dependency>
+          <groupId>tools.jackson.dataformat</groupId>
+          <artifactId>jackson-dataformat-yaml</artifactId>
+          <scope>test</scope>
+        </dependency>
+        <!-- The content checks assert with AssertJ, as the core modules' tests do; the learner's
+             classpath does not change. -->
+        <dependency>
+          <groupId>org.assertj</groupId>
+          <artifactId>assertj-core</artifactId>
+          <scope>test</scope>
+        </dependency>
+        <!-- The server jar for the check that the page shows what the IDE shows (TEST-CONDITION-CONTENT-25). Listed so
+             the reactor packages academy-server first. The jar sits on this test classpath with its
+             classes nested and its dependencies excluded; the check starts it as its own process, and
+             no test loads a server class. -->
+        <dependency>
+          <groupId>academy</groupId>
+          <artifactId>academy-server</artifactId>
+          <version>${project.version}</version>
+          <scope>test</scope>
+          <exclusions>
+            <exclusion>
+              <groupId>*</groupId>
+              <artifactId>*</artifactId>
+            </exclusion>
+          </exclusions>
+        </dependency>
+      </dependencies>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.codehaus.mojo</groupId>
+            <artifactId>build-helper-maven-plugin</artifactId>
+            <executions>
+              <execution>
+                <id>solution-sources</id>
+                <goals>
+                  <goal>add-test-source</goal>
+                  <goal>add-test-resource</goal>
+                </goals>
+                <configuration>
+                  <sources>
+                    <source>src/solutions/java</source>
+                  </sources>
+                  <resources>
+                    <resource>
+                      <directory>src/solutions/resources</directory>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+              <execution>
+                <id>content-sources</id>
+                <goals>
+                  <goal>add-test-source</goal>
+                  <goal>add-test-resource</goal>
+                </goals>
+                <configuration>
+                  <sources>
+                    <source>src/content/java</source>
+                  </sources>
+                  <resources>
+                    <resource>
+                      <directory>src/content/resources</directory>
+                    </resource>
+                  </resources>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-surefire-plugin</artifactId>
+            <configuration>
+              <includes combine.self="override">
+                <include>academy/restassured/content/*Test.java</include>
+                <include>academy/restassured/content/*IT.java</include>
+              </includes>
+              <systemPropertyVariables combine.self="override">
+                <academy.home>${project.build.directory}/test-academy-home</academy.home>
+              </systemPropertyVariables>
+            </configuration>
+            <executions>
+              <execution>
+                <id>default-test</id>
+                <configuration>
+                  <excludes>
+                    <exclude>academy/restassured/content/IdeBrowserVerdictsIT.java</exclude>
+                  </excludes>
+                </configuration>
+              </execution>
+              <!-- The IDE-and-page check records its runs, so it gets a JVM and an academy home of its own. -->
+              <execution>
+                <id>ide-browser-verdicts</id>
+                <goals>
+                  <goal>test</goal>
+                </goals>
+                <configuration>
+                  <includes combine.self="override">
+                    <include>academy/restassured/content/IdeBrowserVerdictsIT.java</include>
+                  </includes>
+                  <systemPropertyVariables combine.self="override">
+                    <academy.home>${project.build.directory}/ide-browser-home</academy.home>
+                    <academy.server.jar>${project.basedir}/../../academy-server/target/academy-server-${project.version}.jar</academy.server.jar>
+                  </systemPropertyVariables>
+                </configuration>
+              </execution>
+            </executions>
+          </plugin>
+          <!-- Surefire above runs the content checks, the *IT proofs included. With the integration profile
+               also on, Failsafe would run those *IT classes a second time, so it leaves them out. -->
+          <plugin>
+            <groupId>org.apache.maven.plugins</groupId>
+            <artifactId>maven-failsafe-plugin</artifactId>
+            <configuration>
+              <excludes>
+                <exclude>academy/restassured/content/**</exclude>
+              </excludes>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>

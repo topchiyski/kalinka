@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:01.720
+You send a new book.
+
+00:00:01.740 --> 00:00:03.950
+Shelf answers: created.
+
+00:00:03.970 --> 00:00:05.530
+But was it saved?
+
+00:00:05.550 --> 00:00:07.530
+The reply alone can't say.
+
+00:00:07.550 --> 00:00:12.130
+In 2017, production data at GitLab was deleted by mistake.
+
+00:00:12.150 --> 00:00:15.380
+Then the regular backups turned out not to exist.
+
+00:00:15.400 --> 00:00:19.675
+The backup tool had been failing, and the emails that reported it were rejected
+
+00:00:19.695 --> 00:00:20.980
+before anyone read them.
+
+00:00:21.000 --> 00:00:22.180
+It looked done.
+
+00:00:22.200 --> 00:00:23.230
+It wasn't.
+
+00:00:23.250 --> 00:00:25.250
+So don't stop at the reply.
+
+00:00:25.270 --> 00:00:27.960
+The Location header says where the book should be.
+
+00:00:27.980 --> 00:00:29.660
+Go there, and ask for it.
+
+00:00:29.680 --> 00:00:32.540
+Then compare what was stored with what you sent.

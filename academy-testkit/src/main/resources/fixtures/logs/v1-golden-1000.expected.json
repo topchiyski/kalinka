@@ -1,0 +1,709 @@
+{
+  "items" : [ {
+    "item" : "rest-assured/01-first-request/bad-and-good-example-1",
+    "attempts" : 15,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "CAUGHT",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000987",
+    "lastTs" : "2026-11-10T18:08:02.359Z"
+  }, {
+    "item" : "rest-assured/01-first-request/example-1",
+    "attempts" : 21,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000958",
+    "lastTs" : "2026-11-10T17:50:09.542Z"
+  }, {
+    "item" : "rest-assured/01-first-request/exercise-1",
+    "attempts" : 15,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000965",
+    "lastTs" : "2026-11-10T17:54:28.137Z"
+  }, {
+    "item" : "rest-assured/01-first-request/exercise-2",
+    "attempts" : 12,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000972",
+    "lastTs" : "2026-11-10T17:58:47.567Z"
+  }, {
+    "item" : "rest-assured/01-first-request/solution-1",
+    "attempts" : 11,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "ESCAPED",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000999",
+    "lastTs" : "2026-11-10T18:15:26.655Z"
+  }, {
+    "item" : "rest-assured/02-response-bodies/bad-and-good-example-1",
+    "attempts" : 15,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-wrong-content-type"
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000956",
+    "lastTs" : "2026-11-10T17:48:55.292Z"
+  }, {
+    "item" : "rest-assured/02-response-bodies/example-1",
+    "attempts" : 12,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000853",
+    "lastTs" : "2026-11-10T16:45:24.982Z"
+  }, {
+    "item" : "rest-assured/02-response-bodies/exercise-1",
+    "attempts" : 11,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000992",
+    "lastTs" : "2026-11-10T18:11:07.948Z"
+  }, {
+    "item" : "rest-assured/02-response-bodies/exercise-2",
+    "attempts" : 13,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000960",
+    "lastTs" : "2026-11-10T17:51:23.408Z"
+  }, {
+    "item" : "rest-assured/02-response-bodies/solution-1",
+    "attempts" : 11,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ ],
+    "lastEventId" : "00000000-0000-4000-8000-000000001000",
+    "lastTs" : "2026-11-10T18:16:03.507Z"
+  }, {
+    "item" : "rest-assured/03-collections-and-pagination/bad-and-good-example-1",
+    "attempts" : 11,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-price-rounded"
+    }, {
+      "id" : "bug-pagination-off-by-one",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000988",
+    "lastTs" : "2026-11-10T18:08:39.021Z"
+  }, {
+    "item" : "rest-assured/03-collections-and-pagination/example-1",
+    "attempts" : 16,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-wrong-content-type"
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-price-rounded"
+    }, {
+      "id" : "bug-pagination-off-by-one",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000951",
+    "lastTs" : "2026-11-10T17:45:50.159Z"
+  }, {
+    "item" : "rest-assured/03-collections-and-pagination/exercise-1",
+    "attempts" : 10,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-pagination-off-by-one",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-pagination-off-by-one"
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000969",
+    "lastTs" : "2026-11-10T17:56:56.759Z"
+  }, {
+    "item" : "rest-assured/03-collections-and-pagination/exercise-2",
+    "attempts" : 13,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-price-rounded"
+    }, {
+      "id" : "bug-pagination-off-by-one",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "CAUGHT",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000998",
+    "lastTs" : "2026-11-10T18:14:49.951Z"
+  }, {
+    "item" : "rest-assured/03-collections-and-pagination/solution-1",
+    "attempts" : 11,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-price-rounded"
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "ESCAPED",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000995",
+    "lastTs" : "2026-11-10T18:12:58.434Z"
+  }, {
+    "item" : "rest-assured/04-creating-resources/bad-and-good-example-1",
+    "attempts" : 10,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-wrong-content-type"
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "ESCAPED",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000993",
+    "lastTs" : "2026-11-10T18:11:44.581Z"
+  }, {
+    "item" : "rest-assured/04-creating-resources/example-1",
+    "attempts" : 12,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000984",
+    "lastTs" : "2026-11-10T18:06:11.409Z"
+  }, {
+    "item" : "rest-assured/04-creating-resources/exercise-1",
+    "attempts" : 13,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-pagination-off-by-one",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-pagination-off-by-one"
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000962",
+    "lastTs" : "2026-11-10T17:52:37.540Z"
+  }, {
+    "item" : "rest-assured/04-creating-resources/exercise-2",
+    "attempts" : 16,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-wrong-content-type"
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000989",
+    "lastTs" : "2026-11-10T18:09:16.255Z"
+  }, {
+    "item" : "rest-assured/04-creating-resources/solution-1",
+    "attempts" : 12,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000925",
+    "lastTs" : "2026-11-10T17:29:48.599Z"
+  }, {
+    "item" : "rest-assured/05-negative-and-boundary-tests/bad-and-good-example-1",
+    "attempts" : 6,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "CAUGHT",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000974",
+    "lastTs" : "2026-11-10T18:00:01.599Z"
+  }, {
+    "item" : "rest-assured/05-negative-and-boundary-tests/example-1",
+    "attempts" : 9,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "CAUGHT",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000967",
+    "lastTs" : "2026-11-10T17:55:42.020Z"
+  }, {
+    "item" : "rest-assured/05-negative-and-boundary-tests/exercise-1",
+    "attempts" : 13,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-pagination-off-by-one",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-pagination-off-by-one"
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000926",
+    "lastTs" : "2026-11-10T17:30:25.521Z"
+  }, {
+    "item" : "rest-assured/05-negative-and-boundary-tests/exercise-2",
+    "attempts" : 21,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-wrong-content-type"
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000983",
+    "lastTs" : "2026-11-10T18:05:34.793Z"
+  }, {
+    "item" : "rest-assured/05-negative-and-boundary-tests/solution-1",
+    "attempts" : 15,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "ESCAPED",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000994",
+    "lastTs" : "2026-11-10T18:12:21.898Z"
+  }, {
+    "item" : "rest-assured/06-updates-deletes-and-isolation/bad-and-good-example-1",
+    "attempts" : 13,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-wrong-content-type"
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-price-rounded"
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "ESCAPED",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000941",
+    "lastTs" : "2026-11-10T17:39:40.545Z"
+  }, {
+    "item" : "rest-assured/06-updates-deletes-and-isolation/example-1",
+    "attempts" : 12,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000930",
+    "lastTs" : "2026-11-10T17:32:53.949Z"
+  }, {
+    "item" : "rest-assured/06-updates-deletes-and-isolation/exercise-1",
+    "attempts" : 16,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000953",
+    "lastTs" : "2026-11-10T17:47:04.116Z"
+  }, {
+    "item" : "rest-assured/06-updates-deletes-and-isolation/exercise-2",
+    "attempts" : 14,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000971",
+    "lastTs" : "2026-11-10T17:58:10.390Z"
+  }, {
+    "item" : "rest-assured/06-updates-deletes-and-isolation/solution-1",
+    "attempts" : 13,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "CAUGHT",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000991",
+    "lastTs" : "2026-11-10T18:10:30.069Z"
+  }, {
+    "item" : "rest-assured/07-authentication-and-authorization/bad-and-good-example-1",
+    "attempts" : 15,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-pagination-off-by-one",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000975",
+    "lastTs" : "2026-11-10T18:00:38.601Z"
+  }, {
+    "item" : "rest-assured/07-authentication-and-authorization/example-1",
+    "attempts" : 15,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000996",
+    "lastTs" : "2026-11-10T18:13:35.588Z"
+  }, {
+    "item" : "rest-assured/07-authentication-and-authorization/exercise-1",
+    "attempts" : 11,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000827",
+    "lastTs" : "2026-11-10T16:29:22.521Z"
+  }, {
+    "item" : "rest-assured/07-authentication-and-authorization/exercise-2",
+    "attempts" : 15,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000899",
+    "lastTs" : "2026-11-10T17:13:46.571Z"
+  }, {
+    "item" : "rest-assured/07-authentication-and-authorization/solution-1",
+    "attempts" : 7,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000968",
+    "lastTs" : "2026-11-10T17:56:19.550Z"
+  }, {
+    "item" : "rest-assured/08-maintainable-suites-and-final-project/bad-and-good-example-1",
+    "attempts" : 18,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-pagination-off-by-one",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-pagination-off-by-one"
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000919",
+    "lastTs" : "2026-11-10T17:26:06.345Z"
+  }, {
+    "item" : "rest-assured/08-maintainable-suites-and-final-project/example-1",
+    "attempts" : 13,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "ESCAPED",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000948",
+    "lastTs" : "2026-11-10T17:43:59.977Z"
+  }, {
+    "item" : "rest-assured/08-maintainable-suites-and-final-project/exercise-1",
+    "attempts" : 15,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000966",
+    "lastTs" : "2026-11-10T17:55:05.036Z"
+  }, {
+    "item" : "rest-assured/08-maintainable-suites-and-final-project/exercise-2",
+    "attempts" : 19,
+    "lastStatus" : "FAILED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-hidden-1",
+      "verdict" : "ESCAPED",
+      "hidden" : true
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000902",
+    "lastTs" : "2026-11-10T17:15:37.644Z"
+  }, {
+    "item" : "rest-assured/08-maintainable-suites-and-final-project/solution-1",
+    "attempts" : 11,
+    "lastStatus" : "PASSED",
+    "lastBugs" : [ {
+      "id" : "bug-404-returns-200",
+      "verdict" : "ESCAPED",
+      "hidden" : false,
+      "hint" : "Check what the spec says about bug-404-returns-200"
+    }, {
+      "id" : "bug-wrong-content-type",
+      "verdict" : "CAUGHT",
+      "hidden" : false
+    }, {
+      "id" : "bug-price-rounded",
+      "verdict" : "ERRORED",
+      "hidden" : false
+    } ],
+    "lastEventId" : "00000000-0000-4000-8000-000000000959",
+    "lastTs" : "2026-11-10T17:50:46.367Z"
+  } ],
+  "counts" : {
+    "events" : 531,
+    "items" : 40
+  }
+}

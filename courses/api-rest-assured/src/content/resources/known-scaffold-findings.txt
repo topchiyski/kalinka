@@ -1,0 +1,3 @@
+# Known scaffold findings for ScaffoldCompilesTest, approved by the maintainer.
+# Format: <test ID> <exercise> <outcome> <finding>. The file only shrinks: an entry the check no
+# longer reports fails the build, so delete the line when the exercise's bugs are planted.

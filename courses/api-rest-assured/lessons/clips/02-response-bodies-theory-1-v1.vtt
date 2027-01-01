@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.370
+A price looks like a simple number.
+
+00:00:02.390 --> 00:00:04.540
+In a test, it needs care.
+
+00:00:04.560 --> 00:00:09.240
+By default, REST Assured reads a decimal in JSON as a Java float.
+
+00:00:09.260 --> 00:00:12.380
+And a float cannot store most prices exactly.
+
+00:00:12.400 --> 00:00:14.770
+For money, switch to BigDecimal.
+
+00:00:14.790 --> 00:00:16.180
+One setting does it.
+
+00:00:16.200 --> 00:00:17.990
+Then compare the values.
+
+00:00:18.010 --> 00:00:22.540
+24.5 and 24.50 are the same price.
+
+00:00:22.560 --> 00:00:26.850
+The matcher called comparesEqualTo ignores the zeros at the end.
+
+00:00:26.870 --> 00:00:30.240
+Skip this, and a correct price can turn your test red.
+
+00:00:30.260 --> 00:00:33.740
+REST Assured holds a float, and your test holds a double.
+
+00:00:33.760 --> 00:00:36.770
+The matcher called equalTo never accepts that.

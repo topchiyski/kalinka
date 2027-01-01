@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<div th:fragment="next-item" class="next-item">
+  <th:block th:each="exercise : ${nextItem.shown()}">
+    <p class="next-label" th:text="#{next.label}"></p>
+    <p class="next-lesson"><a th:href="${exercise.lessonAddress()}" th:text="${exercise.lessonTitle()}"></a></p>
+    <p class="next-exercise" th:attr="data-item=${exercise.item()}"
+       th:text="#{exercise.words(${exercise.number()})}"></p>
+  </th:block>
+  <p class="next-none" th:if="${nextItem.allComplete()}" th:text="#{next.none}"></p>
+</div>
+</body>
+</html>

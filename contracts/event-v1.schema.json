@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/topchiyski/kalinka/contracts/event-v1.schema.json",
+  "title": "Kalinka event, version 1",
+  "description": "One line of events.jsonl (technical design 6.3). Additional properties are allowed: readers ignore unknown fields, so the schema can grow.",
+  "type": "object",
+  "required": ["v", "id", "ts", "type", "source", "session"],
+  "properties": {
+    "v": { "const": 1 },
+    "id": { "type": "string", "minLength": 1 },
+    "ts": {
+      "type": "string",
+      "description": "ISO-8601 UTC instant with milliseconds.",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}\\.[0-9]{3}Z$"
+    },
+    "type": { "enum": ["test.finished", "lesson.viewed", "plan.set", "progress.reset"] },
+    "source": { "type": "string", "minLength": 1 },
+    "session": { "type": "string", "minLength": 1 }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "type": { "const": "test.finished" } }, "required": ["type"] },
+      "then": {
+        "required": ["item", "status", "durationMs", "bugs", "error"],
+        "properties": {
+          "item": { "type": "string", "minLength": 1 },
+          "status": { "type": "string", "minLength": 1 },
+          "durationMs": { "type": "integer", "minimum": 0 },
+          "bugs": { "type": "array", "items": { "$ref": "#/$defs/bug" } },
+          "error": {
+            "oneOf": [
+              { "type": "null" },
+              {
+                "type": "object",
+                "required": ["message"],
+                "properties": { "message": { "type": "string", "maxLength": 512 } }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "lesson.viewed" } }, "required": ["type"] },
+      "then": {
+        "required": ["item"],
+        "properties": { "item": { "type": "string", "minLength": 1 } }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "plan.set" } }, "required": ["type"] },
+      "then": {
+        "description": "The weekly rhythm. Optional in version 1: a line without days and zone sets no plan.",
+        "properties": {
+          "days": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "enum": ["MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY", "SUNDAY"] }
+          },
+          "time": { "type": "string", "pattern": "^([01][0-9]|2[0-3]):[0-5][0-9]$" },
+          "zone": { "type": "string", "minLength": 1, "description": "An IANA time zone name, for example Europe/Sofia." }
+        }
+      }
+    },
+    {
+      "if": { "properties": { "type": { "const": "progress.reset" } }, "required": ["type"] },
+      "then": {
+        "properties": {
+          "archive": {
+            "type": "string",
+            "description": "The file name, without a folder, of the earlier log in the home's archive folder.",
+            "pattern": "^events-[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}-[0-9]{2}-[0-9]{2}\\.[0-9]{3}Z(-[0-9]+)?\\.jsonl$"
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "bug": {
+      "type": "object",
+      "required": ["id", "verdict", "hidden"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "verdict": { "enum": ["CAUGHT", "ESCAPED", "ERRORED"] },
+        "hidden": { "type": "boolean" },
+        "hint": { "type": "string" },
+        "failure": {
+          "type": "string",
+          "maxLength": 512,
+          "description": "FUNCTIONAL-REQUIREMENT-46: the assertion message that caught the bug, redacted and truncated like error.message."
+        }
+      },
+      "if": { "properties": { "hidden": { "const": true } }, "required": ["hidden"] },
+      "then": {
+        "description": "GRADER-RULE-5 and FUNCTIONAL-REQUIREMENT-46: a hidden bug never carries a hint or a failure message.",
+        "not": { "anyOf": [{ "required": ["hint"] }, { "required": ["failure"] }] }
+      }
+    }
+  }
+}

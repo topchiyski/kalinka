@@ -1,0 +1,6 @@
+# The reflection a production class may use, one line per class: class | what | why | dated | review.
+# "what" names each java.lang.reflect type, or member of Class or of MethodHandles.Lookup, separated by commas.
+# Each *BoundariesTest reads this list; JUnit's own support classes do every other piece of reflection.
+academy.junit.spi.ShelfAddress | java.lang.reflect.Method, java.lang.reflect.InvocationTargetException, java.lang.Class.forName, java.lang.Class.getMethod | reaches the Shelf without a compile dependency on it | dated 2026-12-13 | review by 2026-12-18
+academy.junit.grading.PlantedBugExtension | java.lang.reflect.Method | forced by JUnit's extension API | dated 2026-12-13 | review by 2026-12-18
+academy.testkit.TestCaseDisplayNameGenerator | java.lang.reflect.Method | forced by JUnit's DisplayNameGenerator signature | dated 2026-12-13 | review by 2026-12-18

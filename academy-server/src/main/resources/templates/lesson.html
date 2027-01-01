@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title th:text="${lesson.title()}"></title>
+  <link rel="stylesheet" href="/kalinka.css">
+  <script src="/webjars/htmx.org/2.0.11/dist/htmx.min.js" defer></script>
+  <script src="/kalinka-live.js" defer></script>
+  <script src="/kalinka-clips.js" defer></script>
+</head>
+<body>
+  <header th:replace="~{fragments/header :: header}"></header>
+  <main class="lesson-page">
+    <h1 th:text="${lesson.title()}"></h1>
+    <section class="claim">
+      <h2 class="claim-label" th:text="#{lesson.claim}"></h2>
+      <p class="claim-text" th:text="${lesson.claim()}"></p>
+    </section>
+    <section id="videos" aria-live="polite" th:insert="~{fragments/videos :: videos}"></section>
+    <section class="clip" th:each="clip, place : ${clips}">
+      <h2 class="clip-step" th:id="'clip-step-' + ${place.count}" th:text="#{__${clip.stepWords()}__}"></h2>
+      <details class="clip-box" name="clip">
+        <summary th:id="'clip-button-' + ${place.count}"
+                 th:attr="aria-labelledby='clip-button-' + ${place.count} + ' clip-step-' + ${place.count}">
+          <span class="when-closed" th:text="#{clip.watch(${clip.seconds()})}"></span>
+          <span class="when-open" th:text="#{clip.close}"></span>
+        </summary>
+        <video controls playsinline preload="none" th:src="${clip.videoAddress()}">
+          <track kind="captions" srclang="en" default th:src="${clip.captionsAddress()}" th:label="#{clip.captions}">
+        </video>
+        <p class="clip-failed" hidden th:text="#{clip.failed}"></p>
+        <details class="clip-words">
+          <summary>
+            <span class="when-closed" th:text="#{clip.read}"></span>
+            <span class="when-open" th:text="#{clip.hide}"></span>
+          </summary>
+          <p th:text="${clip.words()}"></p>
+        </details>
+      </details>
+    </section>
+    <p class="pointer" th:each="pointer : ${lesson.predictionShown()}">
+      <span th:text="#{lesson.prediction}"></span>
+      <code th:text="${pointer}"></code>
+    </p>
+    <ul class="exercises">
+      <li class="exercise" th:each="entry : ${lesson.exercises()}">
+        <span class="exercise-words" th:text="#{exercise.words(${entry.exercise().number()})}"></span>
+        <span class="final-project" th:if="${entry.exercise().finalProject()}"
+              th:text="#{exercise.final-project}"></span>
+        <span class="exercise-state" th:text="#{__${entry.exercise().state().words()}__}"></span>
+        <th:block th:each="place : ${entry.placeShown()}">
+          <p class="pointer">
+            <span th:text="#{lesson.place}"></span>
+            <code th:text="${place.copyLine()}"></code>
+          </p>
+          <div class="open">
+            <button type="button" hx-headers='{"X-Academy-Client":"academy-page"}' hx-disabled-elt="this"
+                    th:attr="hx-post=${entry.openAddress(lessonAddress)},hx-target='#open-outcome-' + ${entry.exercise().number()}"
+                    th:text="#{open.button}"></button>
+            <div class="open-outcome" aria-live="polite" th:id="'open-outcome-' + ${entry.exercise().number()}"></div>
+            <details class="open-help">
+              <summary th:text="#{open.help}"></summary>
+              <p th:text="#{open.help.paste}"></p>
+              <p th:each="keys : ${goToFileKeys}" th:text="#{__${keys}__}"></p>
+            </details>
+          </div>
+        </th:block>
+      </li>
+    </ul>
+  </main>
+</body>
+</html>

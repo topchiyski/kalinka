@@ -1,0 +1,3 @@
+# Known lesson findings for LessonContractCheckTest, approved by the maintainer.
+# Format: <rule> <item ID> <key> <finding>. Same ratchet as known-doc-gaps.txt:
+# an entry the linter no longer reports fails the build, so fix the lesson and delete the line.

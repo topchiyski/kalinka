@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.230
+Every field is in place.
+
+00:00:02.250 --> 00:00:03.000
+Title.
+
+00:00:03.020 --> 00:00:03.790
+Author.
+
+00:00:03.810 --> 00:00:04.670
+Stock.
+
+00:00:04.690 --> 00:00:06.810
+And the data is still wrong.
+
+00:00:06.830 --> 00:00:10.290
+X, once called Twitter, documents how that can happen.
+
+00:00:10.310 --> 00:00:14.050
+Its IDs are longer than JavaScript can hold exactly.
+
+00:00:14.070 --> 00:00:17.120
+So an ID that was sent right can be read wrong.
+
+00:00:17.140 --> 00:00:18.610
+Now look at your test.
+
+00:00:18.630 --> 00:00:21.350
+A presence check asks: is there an author?
+
+00:00:21.370 --> 00:00:23.280
+An empty author passes.
+
+00:00:23.300 --> 00:00:26.140
+A value check asks: is it this author?
+
+00:00:26.160 --> 00:00:27.790
+An empty one fails.
+
+00:00:27.810 --> 00:00:29.310
+And the type counts too.
+
+00:00:29.330 --> 00:00:33.670
+24.50, the number, is not "24.50", the text.
+
+00:00:33.690 --> 00:00:36.050
+The specification gives you the values.
+
+00:00:36.070 --> 00:00:37.660
+So test the values.

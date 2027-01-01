@@ -1,0 +1,19 @@
+{
+  "name": "kalinka-browser-tests",
+  "private": true,
+  "description": "Kalinka's own browser tests: Playwright Test with TypeScript against the server-built pages.",
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": {
+    "browsers": "playwright install chromium",
+    "typecheck": "tsc --noEmit",
+    "test": "playwright test",
+    "test-five-times": "playwright test --repeat-each=5",
+    "stop-servers": "node support/stop-servers.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.66.0",
+    "@types/node": "26.6.12",
+    "typescript": "6.0.3"
+  }
+}

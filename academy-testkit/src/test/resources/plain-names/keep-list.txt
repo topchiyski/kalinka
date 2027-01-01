@@ -1,0 +1,163 @@
+# The keep list: the short forms that stay in Kalinka's public names and text. Anything else we
+# would shorten is written in whole words, and PlainNamesTest fails on a short form not listed here.
+# A short form stays when a learner meets it at work, or when a tool, a standard or a proper name
+# fixes it. A form we coined never goes here.
+# One entry per line, five fields separated by tabs:
+#   short form, full form, category, the file where a learner first reads it spelled out ("none"
+#   when no lesson or readme spells it out), reason.
+# A kept name is split into words as the check splits names, so CodeQL lets its part QL through.
+# Whole English words written in capitals (CAUGHT, ADMIN) are not short forms: they are in
+# capital-words.txt.
+JDK	Java Development Kit	tool	README.md	the download a learner installs
+HTTP	Hypertext Transfer Protocol	protocol	courses/api-rest-assured/README.md	the protocol every lesson tests
+README	read me, a project's front page	file name	none	the tools look for the file name
+src	source, Maven's source folder	folder name	none	Maven fixes the folder name
+ISTQB	International Software Testing Qualifications Board	proper name	courses/api-rest-assured/README.md	an organization's name
+pom.xml	Project Object Model, Maven's build file	file name	none	Maven fixes the file name
+GET	the HTTP method GET	HTTP method	none	HTTP fixes the name
+POST	the HTTP method POST	HTTP method	none	HTTP fixes the name
+REST Assured	the Java library for testing web APIs	proper name	README.md	the library's name
+IDE	integrated development environment	tool	README.md	testers meet it at work
+URL	Uniform Resource Locator, a web address	standard	courses/api-rest-assured/lessons/03-collections-and-pagination.md	a standard's name
+JSON	JavaScript Object Notation	format	courses/api-rest-assured/README.md	a format's name
+API	application programming interface	standard	README.md	testers meet it at work
+REST	Representational State Transfer	standard	none	testers meet it at work
+ID	identifier	word in use	courses/api-rest-assured/lessons/02-response-bodies.md	"Lesson ID" is a public issue form label
+UTC	Coordinated Universal Time	standard	none	time stamps in the event log
+SHA-256	Secure Hash Algorithm, 256 bits	standard	none	checksums and release notes
+JVM	Java Virtual Machine	tool	none	testers meet it in every Java stack trace
+URI	Uniform Resource Identifier	standard	none	Java's URI type
+PUT	the HTTP method PUT	HTTP method	none	HTTP fixes the name
+PATCH	the HTTP method PATCH	HTTP method	none	HTTP fixes the name
+DELETE	the HTTP method DELETE	HTTP method	none	HTTP fixes the name
+HEAD	the HTTP method HEAD	HTTP method	none	HTTP fixes the name
+mvnw	the Maven Wrapper script	file name	none	the tool fixes the name
+AssertJ	the Java assertion library	proper name	none	the library's name
+JUnit	the Java test framework	proper name	README.md	the library's name
+AWS	Amazon Web Services	proper name	courses/api-rest-assured/lessons/01-first-request.md	a real incident in a lesson
+ISBN	International Standard Book Number	standard	courses/api-rest-assured/lessons/02-response-bodies.md	the Shelf's books carry one
+CI	continuous integration	process	courses/api-rest-assured/README.md	testers meet it at work
+CSRF	cross-site request forgery	security term	none	testers meet it at work
+CORS	cross-origin resource sharing	standard	none	a web standard's name
+DNS	Domain Name System	standard	none	a standard's name
+UI	user interface	word in use	courses/api-rest-assured/README.md	testers say it at work
+OS	operating system	word in use	none	testers say it at work
+SSE	Server-Sent Events	standard	none	a web standard's name
+PR	pull request	process	none	testers meet it on GitHub
+UTF-8	Unicode Transformation Format, 8 bits	standard	none	the text encoding's name
+XML	Extensible Markup Language	format	none	a format's name
+YAML	YAML Ain't Markup Language	format	none	a format's name
+HTML	HyperText Markup Language	format	none	a format's name
+CSS	Cascading Style Sheets	format	none	a format's name
+PIT	the mutation testing tool for Java	proper name	none	a tool's name
+LTS	long-term support	release term	none	Java's release term
+GA	general availability	release term	none	a release term
+CLI	command-line interface	tool	none	testers say it at work
+SDK	software development kit	tool	courses/api-rest-assured/lessons/08-maintainable-suites-and-final-project.md	testers say it at work
+MB	megabyte	unit	none	a unit
+KB	kilobyte	unit	none	a unit
+MIT	the MIT License	license	none	a license's name
+BSD	the BSD licenses	license	none	a license's name
+GPL	GNU General Public License	license	none	a license's name
+EPL	Eclipse Public License	license	none	a license's name
+CVE	Common Vulnerabilities and Exposures	standard	none	a standard's name
+OWASP	Open Worldwide Application Security Project	proper name	courses/api-rest-assured/lessons/07-authentication-and-authorization.md	an organization's name
+WCAG	Web Content Accessibility Guidelines	standard	none	a standard's name
+NVDA	NonVisual Desktop Access, a screen reader	proper name	none	a product's name
+SBOM	software bill of materials	supply chain	none	a supply chain standard's term
+OK	okay	word in use	none	HTTP's "200 OK"
+TODO	to do	word in use	courses/api-rest-assured/lessons/01-first-request.md	the lessons' scaffolds say TODO
+UUID	universally unique identifier	standard	none	a standard's name
+CSV	comma-separated values	format	none	a format's name
+JAR	Java archive	file type	none	a file type's name
+ISO	International Organization for Standardization	standard	none	ISO 8601 dates
+RFC	Request for Comments	standard	courses/api-rest-assured/lessons/01-first-request.md	the lessons cite HTTP's RFCs
+ENV	environment, as in an environment variable	word in use	none	shells fix the word
+PATH	the PATH environment variable	tool	none	shells fix the name
+VCS	version control system	process	none	testers say it at work
+SemVer	Semantic Versioning	standard	none	a standard's name
+npm	the Node.js package manager	proper name	none	a tool's name
+IntelliJ IDEA	the Java IDE	proper name	README.md	a product's name
+WebKit	the browser engine	proper name	none	a product's name
+SDET	software development engineer in test	word in use	courses/api-rest-assured/README.md	a job title testers meet
+BVA	boundary value analysis	process	courses/api-rest-assured/lessons/05-negative-and-boundary-tests.md	a test design technique's usual name
+CTFL	ISTQB Certified Tester Foundation Level	proper name	none	a certificate's name
+CTAL-TAE	ISTQB Certified Tester Advanced Level, Test Automation Engineering	proper name	none	a certificate's name
+MDN	MDN Web Docs	proper name	none	a site's name
+API1	OWASP API Security Top 10, risk 1	standard	none	the standard numbers its risks
+API2	OWASP API Security Top 10, risk 2	standard	none	the standard numbers its risks
+API3	OWASP API Security Top 10, risk 3	standard	none	the standard numbers its risks
+API4	OWASP API Security Top 10, risk 4	standard	none	the standard numbers its risks
+API5	OWASP API Security Top 10, risk 5	standard	none	the standard numbers its risks
+API6	OWASP API Security Top 10, risk 6	standard	none	the standard numbers its risks
+API7	OWASP API Security Top 10, risk 7	standard	none	the standard numbers its risks
+API8	OWASP API Security Top 10, risk 8	standard	none	the standard numbers its risks
+API9	OWASP API Security Top 10, risk 9	standard	none	the standard numbers its risks
+API10	OWASP API Security Top 10, risk 10	standard	none	the standard numbers its risks
+S1	severity 1, critical	process	none	the defect process ranks severity S1 to S4
+S2	severity 2, major	process	none	the defect process ranks severity S1 to S4
+S3	severity 3, minor; also Amazon S3, a storage service	process	none	the defect process ranks severity S1 to S4; a real incident in lesson 01
+S4	severity 4, trivial	process	none	the defect process ranks severity S1 to S4
+spi	service provider interface	standard	none	Java's term; the package academy.junit.spi
+archfixture	architecture fixture	folder name	none	the test packages academy.*.archfixture
+IT	integration test	tool	none	Maven Failsafe finds integration test classes by the name ending IT
+AA	WCAG conformance level AA	standard	none	added at review, 8 uses at the first run
+AGPL	GNU Affero General Public License	license	none	added at review, 1 use at the first run
+AI	artificial intelligence	word in use	none	added at review, 6 uses at the first run
+ASCII	American Standard Code for Information Interchange	standard	none	added at review, 9 uses at the first run
+ASM	the Java bytecode library	proper name	none	added at review, 2 uses at the first run
+BOM	bill of materials (Maven); byte order mark (text files)	standard	none	added at review, 4 uses at the first run
+CII	Core Infrastructure Initiative, the best practices badge	proper name	none	added at review, 1 use at the first run
+CODEOWNERS	GitHub's code owners file	file name	none	added at review, 3 uses at the first run
+COVID-19	coronavirus disease 2019	proper name	none	added at review, 2 uses at the first run, in lesson 03's real incident
+CR	carriage return	standard	none	added at review, 1 use at the first run
+CRLF	carriage return and line feed	standard	none	added at review, 2 uses at the first run
+CTAL-TA	ISTQB Certified Tester Advanced Level, Test Analyst	proper name	none	added at review, 1 use at the first run
+CTAL-TM	ISTQB Certified Tester Advanced Level, Test Management	proper name	none	added at review, 1 use at the first run
+CVSS	Common Vulnerability Scoring System	standard	none	added at review, 1 use at the first run
+CodeQL	GitHub's code scanning tool	proper name	none	added at review, 5 uses at the first run
+CycloneDX	the software bill of materials standard	proper name	none	added at review, 4 uses at the first run
+DB	database	word in use	none	added at review, 1 use at the first run
+DEV	development, as in the DEV PROFILE banner	word in use	none	added at review, 5 uses at the first run; the banner is product text
+DEVOPS	DevOps, development and operations	word in use	none	added at review, 26 uses at the first run, the DEVOPS-DECISION IDs
+DORA	DevOps Research and Assessment	proper name	none	added at review, 1 use at the first run
+E2E	end to end	process	none	added at review, 2 uses at the first run
+EOL	end of life	release term	none	added at review, 1 use at the first run
+FAQ	frequently asked questions	word in use	none	added at review, 2 uses at the first run
+HH:MM	hours and minutes, a time pattern	standard	none	added at review, 4 uses of HH at the first run (MM's 4 are counted with the date pattern)
+YYYY-MM-DD	year, month and day, the ISO 8601 date pattern	standard	none	added at review, 4 uses at the first run
+IANA	Internet Assigned Numbers Authority	proper name	none	added at review, 3 uses at the first run
+IEC	International Electrotechnical Commission	proper name	none	added at review, 3 uses at the first run
+IEEE	Institute of Electrical and Electronics Engineers	proper name	none	added at review, 2 uses at the first run
+IOException	input and output exception, the JDK's class	tool	none	added at review, 1 use at the first run (UncheckedIOException)
+JDBC	Java Database Connectivity	tool	none	added at review, 1 use at the first run
+JIT	just-in-time compiler	tool	none	added at review, 1 use at the first run
+KPI	key performance indicator	word in use	none	added at review, 1 use at the first run
+LASTEXITCODE	PowerShell's last exit code variable	tool	none	added at review, 2 uses at the first run
+LF	line feed	standard	none	added at review, 3 uses at the first run
+META-INF	the JAR's metadata folder	folder name	none	added at review, 1 use at the first run
+MSW	Mock Service Worker, the API mocking library	proper name	none	added at review, 2 uses at the first run
+MVC	model, view, controller; Spring Web MVC	proper name	none	added at review, 3 uses at the first run
+OPTIONS	the HTTP method OPTIONS	HTTP method	none	added at review, 4 uses at the first run
+OpenSSF	Open Source Security Foundation	proper name	none	added at review, 4 uses at the first run
+PHE	Public Health England	proper name	courses/api-rest-assured/lessons/03-collections-and-pagination.md	added at review, 1 use at the first run, in lesson 03's real incident
+QA	quality assurance	word in use	none	added at review, 3 uses at the first run
+RC	release candidate	release term	none	added at review, 2 uses at the first run
+SHA256SUMS	the release's checksum file	file name	none	added at review, 3 uses at the first run
+SQL	Structured Query Language	standard	none	added at review, 3 uses at the first run
+SQLite	the embedded database	proper name	none	added at review, 3 uses at the first run
+STRIDE	the threat model's six categories	standard	none	added at review, 1 use at the first run
+UK	United Kingdom	word in use	none	added at review, 2 uses at the first run
+US-ASCII	the ASCII character set's name in Java	standard	none	added at review, 2 uses at the first run
+VM	virtual machine	tool	none	added at review, 5 uses at the first run
+VPN	virtual private network	word in use	none	added at review, 1 use at the first run
+%XX	a percent-encoded byte, URL encoding's notation	standard	none	added at review, 1 use at the first run
+java	a Java source file	file type	none	a file extension
+md	a Markdown file	file type	none	a file extension
+json	a JSON file	file type	none	a file extension
+jsonl	a JSON Lines file	file type	none	a file extension
+xml	an XML file	file type	none	a file extension
+yml	a YAML file	file type	none	a file extension
+txt	a text file	file type	none	a file extension
+sh	a shell script	file type	none	a file extension
+cmd	a Windows command script	file type	none	a file extension

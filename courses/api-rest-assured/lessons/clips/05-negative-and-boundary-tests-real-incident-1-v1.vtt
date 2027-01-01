@@ -1,0 +1,28 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.100
+On leap day, 2012, parts of Microsoft's Azure cloud were disrupted.
+
+00:00:05.120 --> 00:00:09.650
+A certificate's end date was computed as: today, plus one year.
+
+00:00:09.670 --> 00:00:12.980
+That gave the 29th of February, 2013.
+
+00:00:13.000 --> 00:00:15.040
+A day that does not exist.
+
+00:00:15.060 --> 00:00:17.980
+On every other day of the year, the rule worked.
+
+00:00:18.000 --> 00:00:22.400
+Mistakes like this hide in the middle of a range, and show at its edges.
+
+00:00:22.420 --> 00:00:28.980
+Take a price rule: from 0.01, up to 9999.99.
+
+00:00:29.000 --> 00:00:33.290
+Test the last valid value and the first invalid one, on each side.
+
+00:00:33.310 --> 00:00:38.210
+Four requests catch every inverted or off-by-one comparison on this range.

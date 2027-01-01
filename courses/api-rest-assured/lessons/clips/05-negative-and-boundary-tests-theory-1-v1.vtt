@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.500
+You send a book with a bad price.
+
+00:00:02.520 --> 00:00:04.530
+Shelf answers 400.
+
+00:00:04.550 --> 00:00:05.620
+Rejected.
+
+00:00:05.640 --> 00:00:07.350
+Is the price rule proved?
+
+00:00:07.370 --> 00:00:10.700
+Not if the same book also had a broken ISBN.
+
+00:00:10.720 --> 00:00:12.880
+Then the service may have rejected that.
+
+00:00:12.900 --> 00:00:15.470
+Your test is green for the wrong reason.
+
+00:00:15.490 --> 00:00:17.810
+So start from a valid book.
+
+00:00:17.830 --> 00:00:19.980
+Change exactly one field.
+
+00:00:20.000 --> 00:00:21.340
+Then read the error.
+
+00:00:21.360 --> 00:00:23.630
+It must name the field you changed.
+
+00:00:23.650 --> 00:00:28.050
+Now the test proves one rule, and not only that something was refused.

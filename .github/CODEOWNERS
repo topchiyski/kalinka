@@ -1,0 +1,13 @@
+# Review routing. Rulesets require a code-owner review on these paths. See docs/devops/governance.md.
+
+*                                   @topchiyski
+
+# Grading decides every verdict: owner review always
+/academy-junit/                     @topchiyski
+/courses/**/authoring/              @topchiyski
+
+# Supply chain: workflows, dependency config and the wrapper can run code in CI
+/.github/                           @topchiyski
+/.mvn/                              @topchiyski
+/mvnw                               @topchiyski
+/mvnw.cmd                           @topchiyski

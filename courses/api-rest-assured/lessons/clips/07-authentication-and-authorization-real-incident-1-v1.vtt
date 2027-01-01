@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.863
+In 2021, a security researcher found that a Peloton API returned private account
+
+00:00:05.883 --> 00:00:08.560
+data to callers who were not signed in.
+
+00:00:08.580 --> 00:00:10.140
+"The admin can delete."
+
+00:00:10.160 --> 00:00:11.900
+That works in every demo.
+
+00:00:11.920 --> 00:00:13.960
+The bugs are in the other rows.
+
+00:00:13.980 --> 00:00:16.100
+No token: 401.
+
+00:00:16.120 --> 00:00:19.360
+A token the service never issued: 401.
+
+00:00:19.380 --> 00:00:21.380
+A reader: 403.
+
+00:00:21.400 --> 00:00:23.520
+An admin: 204.
+
+00:00:23.540 --> 00:00:26.340
+401 means: sign in first.
+
+00:00:26.360 --> 00:00:30.380
+403 means: we know who you are, and the answer is no.
+
+00:00:30.400 --> 00:00:34.210
+List every caller, and check the exact code for each one.

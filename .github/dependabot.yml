@@ -1,0 +1,42 @@
+# Dependency updates for Maven, npm and GitHub Actions. See docs/devops/supply-chain.md#dependency-updates.
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7 # version policy: no release younger than a week
+    groups:
+      maven-minor-and-patch:
+        update-types: [minor, patch]
+    labels: [dependencies]
+    # 0 pauses Maven version updates until later in January: REST Assured 7 and the waiting group of smaller
+    # updates need changes in this repository first. Security updates are not paused. Then back to 5.
+    open-pull-requests-limit: 0
+
+  - package-ecosystem: npm
+    directory: "/browser-tests"
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      npm-minor-and-patch:
+        update-types: [minor, patch]
+    labels: [dependencies]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+      day: monday
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: ["*"]
+    labels: [dependencies, ci]

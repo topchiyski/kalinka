@@ -1,0 +1,93 @@
+# Phrases for lint rule LESSON-RULE-16 (no pressure): none of them appears in what a learner reads.
+# Whole phrases, any letter case. Before matching, curly apostrophes become straight ones,
+# contractions are written out (don't becomes do not), and hyphens become spaces.
+# <n> stands for a number in digits or words.
+
+# streaks
+daily streak
+day streak
+break your streak
+lose your streak
+keep your streak
+save your streak
+protect your streak
+streak freeze
+freeze your streak
+
+# guilt
+quitter
+we miss you
+we missed you
+you gave up
+giving up already
+you have not practiced
+you have been away
+let us down
+let yourself down
+you promised
+you owe it to yourself
+
+# fear of missing out
+do not miss out
+fear of missing out
+before it is too late
+before it's too late
+last chance
+while it lasts
+limited time
+act now
+
+# countdowns
+hurry
+time is running out
+running out of time
+ends soon
+ends tonight
+<n> days left
+<n> hours left
+<n> minutes left
+countdown
+
+# social proof
+everyone else
+join thousands
+thousands of learners
+<n> engineers are learning
+<n> learners are learning
+<n> people are learning
+learning right now
+online right now
+most learners already
+people like you
+
+# shame
+you should be ashamed
+embarrassing
+even a beginner
+even beginners
+everyone knows
+
+# loss
+lose your progress
+before you lose
+lives left
+hearts left
+lose a life
+out of lives
+out of hearts
+
+# reward mechanics
+bonus xp
+double xp
+earn xp
+earn points
+loot box
+mystery reward
+surprise reward
+spin the wheel
+leaderboard
+you ranked
+leave a review
+rate us
+tell your friends
+give us a star

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<div th:fragment="lessons-list" class="lessons-list">
+  <section class="course" th:each="course : ${lessons.courses()}">
+    <p class="course-counts" th:text="#{lessons.counts(${course.itemsComplete()}, ${course.itemsTotal()})}"></p>
+    <ul class="lessons">
+      <li class="lesson" th:each="lesson : ${course.lessons()}">
+        <a th:href="${lesson.address()}" th:text="${lesson.title()}"></a>
+        <ul class="exercises">
+          <li class="exercise" th:each="exercise : ${lesson.exercises()}">
+            <span class="exercise-words" th:text="#{exercise.words(${exercise.number()})}"></span>
+            <span class="final-project" th:if="${exercise.finalProject()}" th:text="#{exercise.final-project}"></span>
+            <span class="exercise-state" th:text="#{__${exercise.state().words()}__}"></span>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</div>
+</body>
+</html>

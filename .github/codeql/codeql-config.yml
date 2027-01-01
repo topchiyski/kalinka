@@ -1,0 +1,6 @@
+# CodeQL configuration for the codeql workflow. See docs/devops/supply-chain.md.
+# Lesson exercise code (courses/) is intentionally simple learner-facing code, so it is not
+# analyzed. paths-ignore applies to Java because the workflow uses build-mode: none.
+name: kalinka
+paths-ignore:
+  - courses/**

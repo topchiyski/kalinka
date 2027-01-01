@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:02.130
+A test deletes book one.
+
+00:00:02.150 --> 00:00:03.380
+You run it alone.
+
+00:00:03.400 --> 00:00:04.180
+Green.
+
+00:00:04.200 --> 00:00:06.210
+Then the whole suite runs.
+
+00:00:06.230 --> 00:00:11.178
+Now every test that reads book one can fail, and which ones fail depends on the
+
+00:00:11.198 --> 00:00:12.310
+order they run in.
+
+00:00:12.330 --> 00:00:14.900
+In a graded run you will not see this.
+
+00:00:14.920 --> 00:00:17.170
+Kalinka resets Shelf first.
+
+00:00:17.190 --> 00:00:19.780
+Your pipeline at work will not do that for you.
+
+00:00:19.800 --> 00:00:22.360
+So a test brings its own data.
+
+00:00:22.380 --> 00:00:24.290
+Create a book through the API.
+
+00:00:24.310 --> 00:00:25.100
+Delete it.
+
+00:00:25.120 --> 00:00:26.750
+Then ask for it again.
+
+00:00:26.770 --> 00:00:27.850
+404.
+
+00:00:27.870 --> 00:00:30.210
+The book you meant to delete is gone.

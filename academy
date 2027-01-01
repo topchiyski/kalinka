@@ -1,0 +1,38 @@
+#!/bin/sh
+# Kalinka: start the course server (./academy, ./academy --no-browser), check this clone
+# (./academy --self-test) or make a bundle for a bug report (./academy diagnose, ./academy
+# diagnose --grade). Finds Java (JAVA_HOME, then PATH) and checks its version first with
+# one fast JVM call, so an old JDK gets the JDK 25 message at once and never waits for the
+# launcher compile. Then it runs the launcher, tools/launcher/Academy.java, which keeps its own
+# version check as a backstop.
+cd "$(dirname "$0")" || exit 1
+
+JDK_MESSAGE="Kalinka needs JDK 25. In IntelliJ: File > Project Structure > SDK > Download JDK, version 25. Then run this command again."
+
+if [ -n "${JAVA_HOME:-}" ] && [ -x "$JAVA_HOME/bin/java" ]; then
+  JAVA="$JAVA_HOME/bin/java"
+elif command -v java >/dev/null 2>&1; then
+  JAVA=java
+else
+  echo "$JDK_MESSAGE"
+  exit 3
+fi
+
+# java.specification.version is "25" on JDK 25 and "1.8" on JDK 8; the part before the first dot
+# is the major version, so "1" counts as older than 25. tr removes spaces and the \r that Git Bash
+# on Windows leaves. If the value cannot be read, the launcher decides.
+JAVA_SPEC="$("$JAVA" -XshowSettings:properties -version 2>&1 \
+  | sed -n 's/^[[:space:]]*java\.specification\.version[[:space:]]*=[[:space:]]*//p' \
+  | sed -n '1p' | tr -d '[:space:]')"
+JAVA_MAJOR="${JAVA_SPEC%%.*}"
+case "$JAVA_MAJOR" in
+  '' | *[!0-9]*) ;;
+  *)
+    if [ "$JAVA_MAJOR" -lt 25 ]; then
+      echo "$JDK_MESSAGE"
+      exit 3
+    fi
+    ;;
+esac
+
+exec "$JAVA" tools/launcher/Academy.java "$@"

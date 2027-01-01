@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:05.790
+In May 2020, some iOS apps that used Facebook's software development kit began
+
+00:00:05.810 --> 00:00:07.120
+to crash at launch.
+
+00:00:07.140 --> 00:00:11.659
+In July it happened again, and Facebook wrote that a change on its server had
+
+00:00:11.679 --> 00:00:13.250
+triggered the July crashes.
+
+00:00:13.270 --> 00:00:18.016
+The crash logs from May show the kit reading true or false, where it expected a
+
+00:00:18.036 --> 00:00:18.680
+dictionary.
+
+00:00:18.700 --> 00:00:21.020
+The response had changed its shape.
+
+00:00:21.040 --> 00:00:22.960
+A schema pins the shape.
+
+00:00:22.980 --> 00:00:27.560
+In one line, it checks that the required fields are there, with the right types,
+
+00:00:27.580 --> 00:00:28.940
+in every item of a list.
+
+00:00:28.960 --> 00:00:31.930
+But a schema can't say that this is the right book.
+
+00:00:31.950 --> 00:00:34.640
+For that, check a few exact values.
+
+00:00:34.660 --> 00:00:36.380
+A good suite uses both.

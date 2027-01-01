@@ -1,0 +1,27 @@
+# Build output
+target/
+out/
+node_modules/
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+
+# Learner data: never in the repository (technical design section 7, TEST-DECISION-08 fixtures excepted)
+academy.local.properties
+.kalinka/
+events.jsonl
+
+# Personal tool settings
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/worktrees/
+.claude/agent-memory-local/
+
+# Files an editor extension writes
+.github/modernize/
+
+# OS files
+Thumbs.db
+desktop.ini

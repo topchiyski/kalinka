@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Fixture for WorkflowProfilesTest: a pom that defines the profile "integration". Not a Maven module. -->
+<project>
+  <modelVersion>4.0.0</modelVersion>
+  <groupId>fixture</groupId>
+  <artifactId>fixture</artifactId>
+  <version>1</version>
+  <profiles>
+    <profile>
+      <id>integration</id>
+    </profile>
+    <profile>
+      <id>content</id>
+    </profile>
+  </profiles>
+</project>

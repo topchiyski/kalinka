@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<th:block th:fragment="videos">
+  <form class="videos-card" th:if="${videos.shows('question')}" hx-post="/videos" hx-target="#videos"
+        hx-headers='{"X-Academy-Client":"academy-page"}' hx-disabled-elt="find button">
+    <label class="videos-choice">
+      <input type="checkbox" name="wanted" value="true" checked aria-describedby="videos-note">
+      <span th:text="#{videos.question(${videos.megabytes()})}"></span>
+    </label>
+    <p class="videos-note" id="videos-note" th:text="#{videos.note}"></p>
+    <button type="submit" th:text="#{videos.continue}"></button>
+  </form>
+  <form class="videos-line" th:if="${videos.shows('offer')}" hx-post="/videos" hx-target="#videos"
+        hx-headers='{"X-Academy-Client":"academy-page"}' hx-disabled-elt="find button">
+    <input type="hidden" name="wanted" value="true">
+    <button type="submit" aria-describedby="videos-note" th:text="#{videos.offer(${videos.megabytes()})}"></button>
+    <p class="videos-note" id="videos-note" th:text="#{videos.note}"></p>
+  </form>
+  <p class="videos-line" th:if="${videos.shows('running')}" hx-trigger="every 2s" hx-target="#videos"
+     th:attr="hx-get='/videos/progress?here=' + ${videos.here()}"
+     th:text="#{videos.running(${videos.here()},${videos.listed()})}"></p>
+  <form class="videos-line" th:if="${videos.shows('failed')}" hx-post="/videos" hx-target="#videos"
+        hx-headers='{"X-Academy-Client":"academy-page"}' hx-disabled-elt="find button">
+    <input type="hidden" name="wanted" value="true">
+    <p th:text="#{videos.failed(${videos.here()},${videos.listed()})}"></p>
+    <button type="submit" th:text="#{videos.again}"></button>
+  </form>
+  <p class="videos-line" th:if="${videos.shows('complete')}" th:text="#{videos.complete}"></p>
+  <p class="videos-line" th:if="${videos.shows('later')}" th:text="#{videos.later}"></p>
+</th:block>
+</body>
+</html>

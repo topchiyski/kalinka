@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:03.950
+You send a new book, and later you check what was stored.
+
+00:00:03.970 --> 00:00:06.310
+So the title is in your test twice.
+
+00:00:06.330 --> 00:00:09.460
+Once in what you send, and once in what you expect.
+
+00:00:09.480 --> 00:00:13.340
+One day somebody changes the first one, and forgets the second.
+
+00:00:13.360 --> 00:00:16.420
+Shelf stores the new title, exactly as sent.
+
+00:00:16.440 --> 00:00:18.030
+And the test is red.
+
+00:00:18.050 --> 00:00:19.390
+The service is right.
+
+00:00:19.410 --> 00:00:21.500
+The test disagrees with itself.
+
+00:00:21.520 --> 00:00:23.880
+So keep the book in one record.
+
+00:00:23.900 --> 00:00:27.470
+A record is a small Java class that only holds data.
+
+00:00:27.490 --> 00:00:30.970
+Send the record: REST Assured turns it into JSON.
+
+00:00:30.990 --> 00:00:33.850
+Then take what you expect from the same record.
+
+00:00:33.870 --> 00:00:36.730
+Change the record, and both sides change with it.
+
+00:00:36.750 --> 00:00:39.250
+Now the test cannot drift from itself.

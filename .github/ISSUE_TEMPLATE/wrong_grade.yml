@@ -1,0 +1,64 @@
+name: Wrong grade
+description: A verdict looks wrong (caught, escaped, errored or not graded)
+title: "[Grade] "
+labels: ["area:grading"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking the grader. A wrong grade is the most important bug we can have.
+        Please never paste your events.jsonl here; it may contain your user name or paths.
+        This issue is public, so a grade dispute bundle never goes here. Send it by email to feedback@kalinka.academy instead. See docs/diagnostic-bundle.md.
+  - type: input
+    id: item
+    attributes:
+      label: Lesson or exercise ID
+      description: For example rest-assured/01-first-request/exercise-1 (shown in the lesson header and in the test name)
+    validations:
+      required: true
+  - type: input
+    id: hint
+    attributes:
+      label: Hint shown for the planted bug
+      description: The hint printed next to the verdict, or "none" for a hidden bug
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Expected verdict
+      options:
+        - CAUGHT
+        - ESCAPED
+        - ERRORED
+        - NOT_GRADED
+    validations:
+      required: true
+  - type: dropdown
+    id: actual
+    attributes:
+      label: Actual verdict
+      options:
+        - CAUGHT
+        - ESCAPED
+        - ERRORED
+        - NOT_GRADED
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS and JDK
+      placeholder: "For example: Windows 11, JDK 25.0.1 (first line of java -version)"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include your test method, or the part of it that matters, and the output you saw.
+      placeholder: |
+        1. ...
+        2. ...
+    validations:
+      required: true

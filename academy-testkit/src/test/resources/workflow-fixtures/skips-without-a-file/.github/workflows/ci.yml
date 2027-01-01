@@ -1,0 +1,22 @@
+# Fixture for WorkflowConditionsTest: three conditions that ask whether a file exists. Not a real workflow.
+name: fixture
+on: workflow_dispatch
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    steps:
+      - if: hashFiles('package-lock.json') != ''
+        run: npm test
+      - name: A condition over several lines
+        if: >-
+          runner.os == 'Linux'
+          && hashFiles('package-lock.json') != ''
+        run: npm test
+      - name: The same question in another spelling
+        if: ${{ HashFiles('package-lock.json') != '' }}
+        run: npm test
+      - name: A condition on the system is fine
+        if: runner.os == 'Linux'
+        run: npm test
+      - name: A file's checksum outside a condition is fine
+        run: echo "${{ hashFiles('package-lock.json') }}"

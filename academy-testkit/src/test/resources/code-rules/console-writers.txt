@@ -1,0 +1,4 @@
+# The classes that may print to the console, one line per class: file | class | why | dated | review.
+# The code rules check reads this list; every other print in product code and the launcher is a finding.
+academy-core/src/main/java/academy/core/console/LearnerConsole.java | LearnerConsole | the one writer of learner console lines in the product | 2026-12-16 | 2027-06-16
+tools/launcher/Academy.java | LearnerConsole | the launcher is a single-file program with no classpath, so it keeps its own writer | 2026-12-16 | 2027-06-16

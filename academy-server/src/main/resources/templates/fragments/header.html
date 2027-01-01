@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<body>
+<header th:fragment="header" class="header" th:data-server-state="${header.state().attribute()}">
+  <nav>
+    <ul class="menu">
+      <li th:each="entry : ${header.menu()}" th:if="${entry.built()}">
+        <a th:href="${entry.address()}" th:aria-current="${entry.shown()} ? 'page' : null" th:text="#{__${entry.words()}__}"></a>
+      </li>
+    </ul>
+  </nav>
+  <p class="server-text server-running" th:text="#{server.running}"></p>
+  <p class="server-text server-stopped" th:text="#{server.stopped}"></p>
+  <p class="dev-banner" th:each="path : ${header.devBanner()}" th:text="#{dev.profile(${path})}"></p>
+</header>
+</body>
+</html>

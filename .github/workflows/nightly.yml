@@ -1,0 +1,86 @@
+# Nightly gate: every lesson's planted-bug proofs and the slow checks. See docs/devops/pipeline.md.
+name: nightly
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # 02:17 UTC, off the top of the hour
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nightly
+  cancel-in-progress: false
+
+env:
+  JAVA_VERSION: "25"
+  JAVA_DISTRIBUTION: temurin
+  MAVEN_ARGS: "-B -ntp" # Maven 3.9+ reads MAVEN_ARGS on every ./mvnw call
+
+jobs:
+  content-proofs:
+    name: content-proofs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+      - name: Reference solutions catch every planted bug; bad examples miss one (TEST-CONDITION-CONTENT-05 to TEST-CONDITION-CONTENT-09)
+        run: ./mvnw verify -Pcontent
+
+  extended-compat:
+    name: extended-compat (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, windows-2025, macos-26]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: ${{ env.JAVA_DISTRIBUTION }}
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: maven
+      - name: Slow tests (PERFORMANCE-03 rebuild time, PERFORMANCE-04 log footprint, PERFORMANCE-05 listener overhead)
+        if: runner.os != 'Windows'
+        shell: bash
+        run: ./mvnw verify -Pextended
+      # On Windows the launcher runs mvnw.cmd, so this step runs it too.
+      - name: Slow tests (PERFORMANCE-03 rebuild time, PERFORMANCE-04 log footprint, PERFORMANCE-05 listener overhead)
+        if: runner.os == 'Windows'
+        shell: cmd
+        run: mvnw.cmd verify -Pextended
+
+  report-failure:
+    name: report-failure
+    needs: [content-proofs, extended-compat]
+    if: failure() && github.event_name == 'schedule'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    steps:
+      - name: Open or update the nightly-failure issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          existing="$(gh issue list -R "$GITHUB_REPOSITORY" --label nightly-failure --state open --json number --jq '.[0].number')"
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" -R "$GITHUB_REPOSITORY" --body "Failed again: $RUN_URL"
+          else
+            gh issue create -R "$GITHUB_REPOSITORY" --label nightly-failure \
+              --title "Nightly gate failed" \
+              --body "Run: $RUN_URL. Triage the failure and fix or quarantine the cause."
+          fi

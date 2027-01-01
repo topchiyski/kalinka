@@ -1,0 +1,34 @@
+WEBVTT
+
+00:00:00.350 --> 00:00:01.590
+Thirty tests.
+
+00:00:01.610 --> 00:00:04.890
+Each one repeats the same setup and the same checks.
+
+00:00:04.910 --> 00:00:08.650
+When something changes, that is thirty places to fix.
+
+00:00:08.670 --> 00:00:11.740
+Put the shared setup in a request specification.
+
+00:00:11.760 --> 00:00:15.300
+Put the shared expectations in a response specification.
+
+00:00:15.320 --> 00:00:17.600
+Now there is one place for each.
+
+00:00:17.620 --> 00:00:21.530
+Here is one for the answer: status 200, and JSON.
+
+00:00:21.550 --> 00:00:23.870
+It is written once, and it has a name.
+
+00:00:23.890 --> 00:00:25.870
+Each test uses the name.
+
+00:00:25.890 --> 00:00:30.405
+When the answer changes, you change it in one place, and all thirty tests
+
+00:00:30.425 --> 00:00:30.840
+follow.

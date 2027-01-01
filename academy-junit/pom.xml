@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- @Lesson, @Anonymous, AcademyExtension (injected systemUnderTest specs), AcademyListener, the grading
+     engine (academy.junit.grading, brought by @GradedAgainstBugs) and ShelfAddress, which finds the Shelf:
+     the Kalinka server, or the in-process Shelf of academy-shelf by reflection, never a compile
+     dependency. -->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>academy</groupId>
+    <artifactId>academy-parent</artifactId>
+    <version>0.1.0-SNAPSHOT</version>
+  </parent>
+
+  <artifactId>academy-junit</artifactId>
+  <name>academy-junit</name>
+
+  <properties>
+    <!-- Mutation gate (quality-gates.md): at least 90 on the grading package and on ShelfAddress, which
+         decides where graded requests go, the highest-risk code. First baseline 100 % (142 of 142),
+         so the threshold is 100 and only ever raised. ShelfAddress joins through the profile below. -->
+    <academy.mutation.skip>false</academy.mutation.skip>
+    <academy.mutation.targetClasses>academy.junit.grading.*</academy.mutation.targetClasses>
+    <academy.mutation.threshold>100</academy.mutation.threshold>
+  </properties>
+
+  <dependencies>
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-core</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.platform</groupId>
+      <artifactId>junit-platform-launcher</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter-api</artifactId>
+    </dependency>
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>rest-assured</artifactId>
+    </dependency>
+
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-testkit</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.jupiter</groupId>
+      <artifactId>junit-jupiter</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.assertj</groupId>
+      <artifactId>assertj-core</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>com.tngtech.archunit</groupId>
+      <artifactId>archunit-junit5</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- Same test classpath as the course module, so RestAssuredJacksonTest answers ENGINE-REQUIREMENT-9 for it. -->
+    <dependency>
+      <groupId>io.rest-assured</groupId>
+      <artifactId>json-schema-validator</artifactId>
+      <scope>test</scope>
+    </dependency>
+    <!-- The in-process Shelf for InProcessShelfFallbackIT, as on a learner's test classpath. Test
+         scope only: academy-junit finds it by reflection (TEST-CONDITION-ARCHITECTURE-03). -->
+    <dependency>
+      <groupId>academy</groupId>
+      <artifactId>academy-shelf</artifactId>
+      <scope>test</scope>
+    </dependency>
+  </dependencies>
+
+  <build>
+    <plugins>
+      <!-- The lesson fixtures that grade against the real Shelf (ShelfLessons), shared with
+           academy-server's GradedExerciseIT, so both servers grade the same exercises. -->
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-jar-plugin</artifactId>
+        <executions>
+          <execution>
+            <goals>
+              <goal>test-jar</goal>
+            </goals>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+  </build>
+
+  <profiles>
+    <profile>
+      <id>mutation</id>
+      <build>
+        <plugins>
+          <plugin>
+            <groupId>org.pitest</groupId>
+            <artifactId>pitest-maven</artifactId>
+            <configuration>
+              <targetClasses combine.children="append">
+                <param>academy.junit.spi.ShelfAddress*</param>
+              </targetClasses>
+            </configuration>
+          </plugin>
+        </plugins>
+      </build>
+    </profile>
+  </profiles>
+</project>
